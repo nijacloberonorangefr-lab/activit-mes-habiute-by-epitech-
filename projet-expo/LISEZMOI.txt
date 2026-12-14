@@ -1,0 +1,29 @@
+Mes Habitudes : ton application mobile en React Native (Expo)
+================================================================
+
+Le code de ton app est dans App.js. app.json donne son nom et les phrases
+affichées quand elle demande la caméra ou la position.
+
+1. Le plus simple : Expo Snack (rien à installer sur l'ordinateur)
+   - Installe l'application « Expo Go » sur ton téléphone (App Store ou Play Store).
+   - Sur l'ordinateur, ouvre https://snack.expo.dev
+     En bas de Snack, le SDK choisi doit être celui d'Expo Go (56 ou 58) :
+     si le téléphone dit « incompatible », change de SDK.
+   - Remplace tout le contenu de App.js par le tien.
+   - Accepte quand Snack propose d'ajouter les modules manquants (expo-camera, expo-sensors...).
+   - Clique sur « My Device » et scanne le QR code avec Expo Go (Android)
+     ou avec l'appareil photo (iPhone).
+
+2. Comme un développeur : sur ton ordinateur
+   - Installe Node.js (https://nodejs.org, version LTS).
+   - Dans ce dossier, lance :
+       npm install
+       npx expo install --fix
+       npx expo start
+   - Scanne le QR code affiché avec Expo Go.
+
+3. Publier sur les stores
+   - Un compte Apple Developer (99 $ par an) ou Google Play Console (25 $, une fois).
+   - EAS Build fabrique l'application : npx eas-cli build
+   - EAS Submit l'envoie aux stores : npx eas-cli submit
+   Documentation : https://docs.expo.dev/submit/introduction/

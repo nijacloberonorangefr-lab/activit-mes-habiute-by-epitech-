@@ -1,0 +1,25 @@
+Mes Habitudes : ton éditeur, chez toi
+=====================================
+
+Continuer ton app (sans internet, sans rien installer)
+  1. Dézippe ce dossier (clic droit, « Extraire tout »).
+  2. Double-clique sur OUVRE-MOI.html : ton éditeur s'ouvre dans ton navigateur,
+     avec ton code et le téléphone, comme pendant l'atelier.
+  Ton travail est gardé dans ce navigateur. Pour le mettre de côté, clique sur
+  « ⬇ Emporter » : tu obtiens le projet Expo avec ton dernier code.
+  Les étapes et les features sont dans le menu en haut, avec leurs vérifications
+  et leurs tests. Chrome, Edge et Firefox conviennent.
+
+L'énoncé, les indices et la boîte à outils
+  Le bouton « 📖 L'énoncé », en haut de l'éditeur, ouvre les consignes de ton
+  étape, avec ses indices et sa boîte à outils, comme pendant l'atelier.
+  Tu peux aussi ouvrir editeur/sujet/index.html directement.
+
+Ton app sur ton téléphone
+  Le dossier projet-expo/ est ton app, comme un vrai projet de développeur.
+  Son fichier LISEZMOI.txt explique comment la lancer avec Expo Snack (le plus
+  simple) ou avec Node.js.
+
+Pour aller plus loin
+  Le tutoriel officiel d'Expo, sur https://docs.expo.dev, part de zéro et va
+  jusqu'à la publication sur les stores.

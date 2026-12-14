@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Mes Habitudes",
+    "slug": "mes-habitudes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Mes Habitudes utilise la caméra pour la photo preuve de tes habitudes." }],
+      ["expo-location", { "locationWhenInUsePermission": "Mes Habitudes note où tu as coché une habitude." }]
+    ]
+  }
+}

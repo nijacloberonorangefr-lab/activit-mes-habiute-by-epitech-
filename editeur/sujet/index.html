@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes Habitudes · l'énoncé</title><style>
+:root{color-scheme:light;--ink:#14183a;--soft:#4a5170;--v:#5a4bd6;--line:#e1dff0;--bg:#f6f5fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#14183a;color:#f6f5fb;padding:18px 24px}
+header b{font-size:20px}header span{color:#c9ccE6;margin-left:10px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:20px 12px 40px 20px;font-size:15px}
+nav a{display:block;padding:5px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a:hover,nav a:target{background:#ece9fd}
+nav .p{font-weight:700;margin-top:12px}
+main{padding:20px 28px 80px;max-width:900px}
+h1{font-size:34px;line-height:1.15;margin:40px 0 12px;border-top:3px solid var(--v);padding-top:18px}
+h2{font-size:26px;line-height:1.2;margin:36px 0 10px;scroll-margin-top:12px}
+h2[id]{background:#fff;border:1px solid var(--line);border-left:6px solid var(--v);border-radius:12px;padding:12px 16px}
+h3{font-size:20px;margin:24px 0 8px}h4{margin:18px 0 6px}
+img{max-width:100%;max-height:520px;display:block;margin:12px 0;border-radius:12px;border:1px solid var(--line)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#ece9fd;color:#3d2fb5;padding:1px 5px;border-radius:5px}
+pre{background:#14183a;color:#e7e5ff;padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:14.5px;line-height:1.5}
+pre code{background:none;color:inherit;padding:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:#ece9fd}
+blockquote{margin:12px 0;padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:12px}
+details{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+summary{cursor:pointer;font-weight:700;color:var(--v);padding:4px 0}
+details.toolbox{background:#f1fbf8;border-color:#b5e9d8}details.toolbox summary{color:#00785f}
+details.toolbox blockquote{background:#fff}
+.glossary{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:16px 0}
+h4.quiz{color:var(--v)}
+@media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none}}
+</style></head>
+<body><header><b>📖 Mes Habitudes</b><span>l'énoncé complet, avec les indices et la boîte à outils de chaque étape</span></header>
+<div class="wrap"><nav><a class="p" href="#intro">Mes Habitudes : ta première app mobile</a><a class="p" href="#partie-1">Partie 1 : Ton app à toi</a><a href="#premier-ecran">Étape 1 : Ton premier écran</a><a href="#habitudes">Étape 2 : Tes habitudes à toi</a><a class="p" href="#partie-2">Partie 2 : Une app qui réagit</a><a href="#carte">Étape 3 : La carte d'une habitude</a><a href="#cocher">Étape 4 : Cocher une habitude</a><a href="#compteur">Étape 5 : Le compteur du jour</a><a class="p" href="#partie-3">Partie 3 : De ton écran à ta poche</a><a href="#telephone">Étape 6 : L'app dans ta poche</a><a href="#stores">Étape 7 : Publier sur les stores</a><a class="p" href="#partie-4">Partie 4 : L'atelier des features</a><a href="#couleurs">🟢 Tes couleurs</a><a href="#vibration">🟢 Le téléphone vibre</a><a href="#bravo">🟢 Bravo !</a><a href="#barre">🟡 La barre de progression</a><a href="#encouragement">🟡 Un message au hasard</a><a href="#supprimer">🟡 Supprimer une habitude</a><a href="#ajouter">🟡 Ajouter une habitude</a><a href="#sauvegarder">🟡 Ne rien oublier</a><a href="#position">🟡 Où es-tu ?</a><a href="#emoji">🔴 Choisis ton emoji</a><a href="#serie">🔴 La série 🔥</a><a href="#semaine">🔴 La semaine en 7 cases</a><a href="#photo">🔴 La photo preuve</a><a href="#secouer">🔴 Secoue ton téléphone</a><a href="#a-toi">⭐ Ton idée à toi</a></nav><main><section><h1 id="intro">Mes Habitudes : ta première app mobile</h1>
+<p>Instagram, Discord, Pronote : tu passes des heures sur des applications mobiles. Aujourd'hui, tu codes la tienne.</p>
+<p><strong>Pas besoin d'avoir déjà codé.</strong> On part de zéro, et chaque étape tient en quelques lignes.</p>
+<p>Tu vas construire <strong>Mes Habitudes</strong>, une app qui t'aide à tenir tes bonnes résolutions : boire de l'eau, lire, faire du sport. Tu touches une habitude pour la cocher, et un compteur te dit où tu en es. À la fin, elle tourne sur ton téléphone.</p>
+<p><img src="img/cover.png" alt="L'app à la fin du tronc commun : un en-tête, un compteur et quatre habitudes à cocher." loading="lazy"></p>
+<p>Tu codes en <strong>JavaScript</strong> avec <strong>React Native</strong>, l'outil créé par Meta (Facebook). Discord et Microsoft s'en servent aussi. On écrit le code <strong>une seule fois</strong>, et l'app marche sur iPhone et sur Android.</p>
+<h2>Comment ça se passe</h2>
+<p>L'atelier a deux temps.</p>
+<ol><li><strong>Le tronc commun : les étapes 1 à 7.</strong> Tout le monde les fait, dans l'ordre. Tu apprends les bases, et à la fin ton app marche sur ton téléphone : <strong>le sujet est fini</strong> 🎉.</li><li><strong>L'atelier des features.</strong> Des améliorations au choix : 🟢 faciles, 🟡 moyennes, et des 🔴 <strong>objectifs difficiles</strong> pour ceux qui veulent un vrai défi. Tout ça, c'est du bonus.</li></ol>
+<ul><li>Clique sur le bouton <strong>Mes Habitudes</strong> : ton éditeur s'ouvre à côté des consignes, ou dans un nouvel onglet. À gauche, ton code ; à droite, <strong>un téléphone</strong> qui fait tourner ton app. Clique dedans comme avec un doigt.</li><li>À chaque étape, l'éditeur ne te montre <strong>que la partie à modifier</strong>. Le reste de l'app est déjà écrit, tu n'as pas à t'en occuper.</li><li>Dès que ton code est correct, l'app se relance toute seule dans le téléphone. Une erreur ? Un bandeau rouge te dit quoi chercher et à quelle ligne. Tu es perdu ? Le lien <strong>Remettre le code de départ</strong> te rend le code du début de l'étape.</li><li>Sous l'éditeur, l'onglet <strong>Ce que tu dois voir</strong> coche chaque point quand ton app le fait. Quand tout est vert, appelle un encadrant : il regarde et te donne le code qui valide l'étape.</li><li>En haut de l'éditeur, les boutons <strong>1</strong> à <strong>7</strong> sont les étapes du tronc commun ; le bouton <strong>✨ Features</strong> ouvre le menu des features.</li><li>Les boutons sous le téléphone (<strong>📳 Secouer</strong>, 📍) servent à certaines features. Oublie-les pour l'instant.</li><li>Bloqué ? Regarde la <strong>Boîte à outils</strong>, en haut de la page : les touches du clavier, les mots compliqués, les erreurs, et des exemples pour chaque étape. Ouvre aussi les <strong>indices</strong> en bas de l'étape, puis demande à ton voisin, puis à un encadrant.</li><li><strong>⬇ Emporter</strong>, en haut à droite, te donne l'<strong>éditeur complet avec ton code</strong> : chez toi, tu dézippes le dossier et tu double-cliques sur <code>OUVRE-MOI.html</code>. Pas besoin d'internet ni de rien installer pour continuer.</li></ul>
+<p><img src="img/editeur.png" alt="L'éditeur : la zone de l'étape à gauche, le téléphone et son simulateur à droite, l'onglet « Ce que tu dois voir » en bas." loading="lazy"></p>
+<div class="glossary">
+<h3>Les mots du code, en français simple</h3>
+<div class="tw"><table><thead><tr><th>Mot</th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td><strong>Code</strong></td><td>Le texte que tu écris pour dire à l'ordinateur quoi faire</td></tr><tr><td><strong>JavaScript</strong></td><td>La langue dans laquelle on écrit ce code. Elle sert aussi à faire des sites web</td></tr><tr><td><strong>React Native</strong></td><td>L'outil qui transforme ton JavaScript en app pour iPhone et Android</td></tr><tr><td><strong>Expo</strong></td><td>Une boîte d'outils autour de React Native, pour tester et publier plus facilement</td></tr><tr><td><strong><code>App.js</code></strong></td><td>Le fichier qui contient toute ton app</td></tr><tr><td><strong>Balise</strong></td><td>Un mot entre <code>&lt;</code> et <code>&gt;</code>, par exemple <code>&lt;Text&gt;</code>. Elle s'ouvre et elle se ferme</td></tr><tr><td><strong>Composant</strong></td><td>Un morceau d'écran qu'on peut réutiliser, comme une brique de Lego</td></tr><tr><td><strong>Valeur</strong></td><td>Une information : un texte, un nombre, vrai ou faux...</td></tr><tr><td><strong>Variable</strong></td><td>Un nom qu'on donne à une valeur, comme une étiquette sur une boîte</td></tr><tr><td><strong>Liste</strong></td><td>Plusieurs valeurs rangées dans l'ordre, entre <code>[ ]</code></td></tr><tr><td><strong>Objet</strong></td><td>Une fiche avec plusieurs informations qui ont chacune un nom, entre <code>{ }</code></td></tr><tr><td><strong>Fonction</strong></td><td>Une consigne qui a un nom. On l'écrit une fois, on s'en sert autant qu'on veut</td></tr><tr><td><strong>Appeler une fonction</strong></td><td>S'en servir : on écrit son nom suivi de parenthèses</td></tr><tr><td><strong>Renvoyer</strong></td><td>Donner une réponse, avec <code>return</code></td></tr><tr><td><strong>Condition</strong></td><td>Une question dont la réponse est vrai ou faux</td></tr><tr><td><strong>Style</strong></td><td>L'apparence : couleur, taille, espace autour</td></tr><tr><td><strong>Commentaire</strong></td><td>Une note pour les humains. L'ordinateur l'ignore</td></tr><tr><td><strong>Bug</strong></td><td>Quand le programme ne fait pas ce qu'on voulait. Tout le monde en fait</td></tr><tr><td><strong>Feature</strong></td><td>Une fonctionnalité : quelque chose de plus que l'app sait faire</td></tr><tr><td><strong>Simulateur</strong></td><td>Le téléphone dessiné à droite, qui imite un vrai téléphone</td></tr></tbody></table></div>
+</div>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Trouver les signes sur le clavier</strong> Certains signes du code sont cachés. Sur un clavier français, garde la première touche appuyée, puis tape la seconde.</p>
+<div class="tw"><table><thead><tr><th>Signe</th><th>Sur un PC</th><th>Sur un Mac</th></tr></thead><tbody><tr><td><code>{</code></td><td>AltGr + 4</td><td>Option + (</td></tr><tr><td><code>}</code></td><td>AltGr + =</td><td>Option + )</td></tr><tr><td><code>[</code></td><td>AltGr + 5</td><td>Option + Maj + (</td></tr><tr><td><code>]</code></td><td>AltGr + )</td><td>Option + Maj + )</td></tr><tr><td><code>&lt;</code></td><td>la touche à droite de Maj, en bas à gauche</td><td>la même</td></tr><tr><td><code>&gt;</code></td><td>Maj + la même touche</td><td>Maj + la même touche</td></tr><tr><td><code>&quot;</code></td><td>la touche 3, sans Maj</td><td>la touche 3, sans Maj</td></tr><tr><td><code>#</code></td><td>AltGr + 3</td><td>Maj + @</td></tr><tr><td><code>/</code></td><td>Maj + :</td><td>Maj + :</td></tr><tr><td><code>?</code></td><td>Maj + ,</td><td>Maj + ,</td></tr><tr><td><code>_</code></td><td>la touche 8, sans Maj</td><td>Maj + -</td></tr></tbody></table></div>
+<p>AltGr est juste à droite de la barre d'espace. Tu ne trouves pas un signe ? Copie-le dans le code qui est déjà là.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les raccourcis qui font gagner du temps</strong></p>
+<div class="tw"><table><thead><tr><th>Raccourci</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td>Ctrl + Z</td><td>annule ta dernière modification. <strong>Ton meilleur ami</strong></td></tr><tr><td>Ctrl + C puis Ctrl + V</td><td>copie, puis colle</td></tr><tr><td>Ctrl + X</td><td>coupe : copie et efface en même temps</td></tr><tr><td>Double-clic sur un mot</td><td>sélectionne le mot entier. Tape : il est remplacé</td></tr><tr><td>Alt + flèche haut ou bas</td><td>déplace la ligne entière</td></tr><tr><td>Ctrl + F</td><td>cherche un mot</td></tr></tbody></table></div>
+<p>Sur un Mac, c'est la touche Cmd à la place de Ctrl.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les sortes de valeurs</strong></p>
+<div class="tw"><table><thead><tr><th>Sorte</th><th>Exemple</th><th>À retenir</th></tr></thead><tbody><tr><td>Texte</td><td><code>&quot;Salut&quot;</code></td><td>toujours entre guillemets</td></tr><tr><td>Nombre</td><td><code>12</code> ou <code>1.8</code></td><td>sans guillemets, avec un point et pas une virgule</td></tr><tr><td>Vrai ou faux</td><td><code>true</code> ou <code>false</code></td><td>en anglais, sans guillemets</td></tr><tr><td>Liste</td><td><code>[&quot;rouge&quot;, &quot;vert&quot;]</code></td><td>des virgules entre les éléments</td></tr><tr><td>Objet</td><td><code>{ nom: &quot;Rex&quot;, age: 4 }</code></td><td>un nom, deux-points, une valeur</td></tr><tr><td>Rien</td><td><code>null</code></td><td>« il n'y a rien ici »</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Avec ou sans guillemets ?</strong> <strong>Avec</strong> : c'est un texte, recopié tel quel. <strong>Sans</strong> : c'est le nom de quelque chose, et l'ordinateur va chercher ce qu'il y a dedans.</p>
+<pre><code>const ville = &quot;Montpellier&quot;;
+
+console.log(&quot;ville&quot;);  // affiche : ville
+console.log(ville);    // affiche : Montpellier</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Ce qui compte, et ce qui ne compte pas</strong></p>
+<div class="tw"><table><thead><tr><th>Ça compte</th><th>Ça ne compte pas</th></tr></thead><tbody><tr><td>Les majuscules : <code>Text</code> et <code>text</code> sont deux mots différents</td><td>Le nombre d'espaces entre deux mots</td></tr><tr><td>L'orthographe, à la lettre près</td><td>Les lignes vides</td></tr><tr><td>Les signes qui vont par deux</td><td>Les commentaires, après <code>//</code></td></tr></tbody></table></div>
+<p>Les espaces au début des lignes servent aux humains : ils montrent ce qui est dans quoi.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Lire un bandeau rouge</strong></p>
+<ol><li>Cherche le <strong>numéro de ligne</strong>, et clique sur le bandeau pour y aller.</li><li>Lis le message : il dit ce qu'il faut chercher.</li><li>Regarde cette ligne, <strong>puis celle du dessus</strong>. L'erreur est souvent juste avant.</li><li>Tu ne trouves pas ? Ctrl + Z, jusqu'à ce que le bandeau disparaisse. Puis recommence, un petit morceau à la fois.</li></ol>
+</blockquote>
+<blockquote><p>🧰 <strong>Les messages d'erreur, et quoi faire</strong></p>
+<div class="tw"><table><thead><tr><th>Le message parle de...</th><th>Ce que tu cherches</th></tr></thead><tbody><tr><td>un guillemet pas fermé</td><td>un texte qui a un <code>&quot;</code> au début et pas à la fin</td></tr><tr><td>une balise pas fermée</td><td>un <code>&lt;Text&gt;</code> sans son <code>&lt;/Text&gt;</code></td></tr><tr><td>une virgule, une parenthèse ou une accolade</td><td>un <code>,</code> oublié entre deux éléments, un <code>)</code> ou un <code>}</code> en moins</td></tr><tr><td>un mot qui n'existe pas</td><td>une faute de frappe, une majuscule, ou un texte sans guillemets</td></tr><tr><td>deux balises toutes seules</td><td>deux balises côte à côte, qui doivent être dans une même <code>&lt;View&gt;</code></td></tr><tr><td>un trou à remplir</td><td>un <code>____</code> copié depuis un indice</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Pas d'erreur, mais rien ne change ?</strong></p>
+<ul><li>Le bandeau rouge est-il vraiment parti ? Tant qu'il est là, le téléphone garde l'ancienne version.</li><li>As-tu écrit ton code <strong>après</strong> <code>//</code> ou entre <code>{/*</code> et <code>*/}</code> ? Là, l'ordinateur l'ignore.</li><li>Es-tu dans la bonne étape ? Regarde le numéro, en haut de l'éditeur.</li><li>Clique sur <strong>↻ Relancer l'app</strong>.</li><li>Toujours rien ? <strong>Remettre le code de départ</strong>, et refais l'étape calmement.</li></ul>
+</blockquote>
+<blockquote><p>🧰 <strong>Bien demander de l'aide</strong> Trois phrases suffisent, et souvent tu trouves la réponse en les disant :</p>
+<ol><li>« Je veux que... »</li><li>« À la place, il se passe... »</li><li>« J'ai déjà essayé... »</li></ol>
+</blockquote>
+</details>
+</section>
+<section><h1 id="partie-1">Partie 1 : Ton app à toi</h1>
+<h2>Trois choses à savoir avant de commencer</h2>
+<p>Tu n'as jamais codé ? Parfait, ce sujet est fait pour toi.</p>
+<p><strong>1. Coder, c'est écrire des consignes.</strong> L'ordinateur les suit à la lettre. Ton app est déjà commencée : à chaque étape, tu changes ou tu ajoutes quelques lignes, et tu regardes le résultat dans le téléphone.</p>
+<p><strong>2. Les signes vont par deux.</strong> Ce qui s'ouvre doit se refermer :</p>
+<div class="tw"><table><thead><tr><th>Signe</th><th>À quoi il sert</th><th>Exemple</th></tr></thead><tbody><tr><td><code>&quot; &quot;</code></td><td>entourer un texte</td><td><code>&quot;Salut&quot;</code></td></tr><tr><td><code>( )</code> <code>{ }</code> <code>[ ]</code></td><td>regrouper des choses</td><td><code>{ nom: &quot;Lire&quot; }</code></td></tr><tr><td><code>&lt;Text&gt;</code> <code>&lt;/Text&gt;</code></td><td>afficher un texte à l'écran</td><td><code>&lt;Text&gt;Salut&lt;/Text&gt;</code></td></tr></tbody></table></div>
+<p><strong>3. Se tromper est normal.</strong> Même les pros oublient un guillemet dix fois par jour. Si un bandeau rouge apparaît, lis-le : il te dit quoi chercher et à quelle ligne. Ton app garde sa dernière version qui marchait, tu ne peux rien casser.</p>
+<p>Les lignes qui commencent par <code>//</code> sont des <strong>commentaires</strong> : des notes pour toi, que l'ordinateur ignore.</p>
+<h2 id="premier-ecran">Étape 1 : Ton premier écran</h2>
+<p>Ouvre l'éditeur : le téléphone affiche déjà une app, qui dit « Bonjour ! ». Le code de ce titre est sous tes yeux.</p>
+<p><img src="img/etape0-depart.png" alt="L'app au départ : un en-tête violet « Bonjour ! », et trois habitudes." loading="lazy"></p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>Text</code> « afficher un texte »</strong> Ce qui est entre <code>&lt;Text&gt;</code> et <code>&lt;/Text&gt;</code> s'affiche à l'écran. La deuxième balise a une barre <code>/</code> : elle veut dire « fin ».</p>
+<pre><code>&lt;Text&gt;Je mange une pizza&lt;/Text&gt;</code></pre>
+<p>Pour changer le texte, change <strong>seulement</strong> ce qui est entre <code>&gt;</code> et <code>&lt;</code>. Ne touche pas aux balises.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>View</code> « une boîte »</strong> <code>View</code> regroupe des choses. On ne la voit pas, sauf si on lui donne une couleur de fond. Ici, la boîte contient deux textes, l'un sous l'autre.</p>
+<pre><code>&lt;View&gt;
+  &lt;Text&gt;Première ligne&lt;/Text&gt;
+  &lt;Text&gt;Deuxième ligne&lt;/Text&gt;
+&lt;/View&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Lire un style</strong> Un style, c'est une suite de réglages : un nom, deux-points, une valeur, une virgule.</p>
+<pre><code>titre: { color: &quot;white&quot;, fontSize: 28, fontWeight: &quot;bold&quot; },</code></pre>
+<p>Cette ligne se lit : « le titre est écrit en blanc, en taille 28, en gras ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les réglages que tu peux changer</strong></p>
+<div class="tw"><table><thead><tr><th>Réglage</th><th>Ce qu'il change</th><th>Exemples de valeurs</th></tr></thead><tbody><tr><td><code>backgroundColor</code></td><td>la couleur du fond</td><td><code>&quot;orange&quot;</code></td></tr><tr><td><code>color</code></td><td>la couleur du texte</td><td><code>&quot;white&quot;</code></td></tr><tr><td><code>fontSize</code></td><td>la taille du texte</td><td><code>16</code> petit, <code>28</code> grand, <code>50</code> énorme</td></tr><tr><td><code>fontWeight</code></td><td>l'épaisseur du texte</td><td><code>&quot;normal&quot;</code> ou <code>&quot;bold&quot;</code> (gras)</td></tr><tr><td><code>fontStyle</code></td><td>l'italique</td><td><code>&quot;italic&quot;</code></td></tr><tr><td><code>textAlign</code></td><td>la position du texte</td><td><code>&quot;left&quot;</code>, <code>&quot;center&quot;</code>, <code>&quot;right&quot;</code></td></tr><tr><td><code>letterSpacing</code></td><td>l'espace entre les lettres</td><td><code>2</code></td></tr><tr><td><code>paddingTop</code></td><td>l'espace vide en haut de la boîte</td><td><code>50</code></td></tr><tr><td><code>marginTop</code></td><td>l'espace au-dessus</td><td><code>4</code></td></tr></tbody></table></div>
+<p>Les nombres n'ont pas de guillemets. Les mots et les couleurs en ont.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les couleurs par leur nom</strong> En anglais, sans espace, entre guillemets :</p>
+<div class="tw"><table><thead><tr><th>Famille</th><th>Noms</th></tr></thead><tbody><tr><td>Rouges et roses</td><td><code>&quot;red&quot;</code> <code>&quot;crimson&quot;</code> <code>&quot;tomato&quot;</code> <code>&quot;coral&quot;</code> <code>&quot;hotpink&quot;</code> <code>&quot;pink&quot;</code></td></tr><tr><td>Oranges et jaunes</td><td><code>&quot;orange&quot;</code> <code>&quot;darkorange&quot;</code> <code>&quot;gold&quot;</code> <code>&quot;yellow&quot;</code></td></tr><tr><td>Verts</td><td><code>&quot;green&quot;</code> <code>&quot;seagreen&quot;</code> <code>&quot;limegreen&quot;</code> <code>&quot;lightgreen&quot;</code> <code>&quot;olive&quot;</code></td></tr><tr><td>Bleus</td><td><code>&quot;blue&quot;</code> <code>&quot;navy&quot;</code> <code>&quot;royalblue&quot;</code> <code>&quot;skyblue&quot;</code> <code>&quot;teal&quot;</code> <code>&quot;turquoise&quot;</code></td></tr><tr><td>Violets</td><td><code>&quot;purple&quot;</code> <code>&quot;indigo&quot;</code> <code>&quot;violet&quot;</code> <code>&quot;orchid&quot;</code></td></tr><tr><td>Neutres</td><td><code>&quot;black&quot;</code> <code>&quot;gray&quot;</code> <code>&quot;lightgray&quot;</code> <code>&quot;white&quot;</code> <code>&quot;brown&quot;</code> <code>&quot;beige&quot;</code></td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Les couleurs par leur code</strong> Un <code>#</code> suivi de 6 chiffres ou lettres (de A à F). Les pros préfèrent : il y a 16 millions de couleurs possibles.</p>
+<div class="tw"><table><thead><tr><th>Code</th><th>Couleur</th><th>Code</th><th>Couleur</th></tr></thead><tbody><tr><td><code>&quot;#00b894&quot;</code></td><td>vert menthe</td><td><code>&quot;#fd79a8&quot;</code></td><td>rose</td></tr><tr><td><code>&quot;#0984e3&quot;</code></td><td>bleu</td><td><code>&quot;#e17055&quot;</code></td><td>orange brique</td></tr><tr><td><code>&quot;#6c5ce7&quot;</code></td><td>violet</td><td><code>&quot;#fdcb6e&quot;</code></td><td>jaune doux</td></tr><tr><td><code>&quot;#d63031&quot;</code></td><td>rouge</td><td><code>&quot;#2d3436&quot;</code></td><td>gris presque noir</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Faut-il garder les guillemets ?</strong> Pour une couleur, oui, les deux. Si tu en effaces un, un bandeau rouge apparaît.</p>
+<pre><code>const bien = { backgroundColor: &quot;orange&quot; };</code></pre>
+<p>Pour un texte entre <code>&lt;Text&gt;</code> et <code>&lt;/Text&gt;</code>, non : si tu ajoutes des guillemets, ils s'affichent à l'écran.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> faire de cette app la tienne. Change trois choses :</p>
+<ol><li><code>Bonjour !</code> devient le nom de ton app, par exemple <code>Mes Habitudes</code>.</li><li><code>Ma première app</code> devient une phrase avec ton prénom, par exemple <code>L'app de Léa</code>.</li><li>La couleur après <code>backgroundColor</code> devient celle que tu veux. Garde les guillemets.</li></ol>
+<p>Le téléphone se met à jour tout seul. Sous le code, l'onglet <strong>Ce que tu dois voir</strong> coche ce qui est réussi.</p>
+<p><img src="img/etape1-entete.png" alt="Le résultat attendu : un en-tête vert « Mes Habitudes », « L'app de Léa »." loading="lazy"></p>
+<p><strong>Pour aller plus loin :</strong> change aussi les nombres après <code>fontSize</code>, la taille du texte.</p>
+<h2 id="habitudes">Étape 2 : Tes habitudes à toi</h2>
+<p>Ton app suit trois habitudes, mais ce ne sont pas les tiennes. Elles sont rangées dans une <strong>liste</strong> : des éléments entre crochets <code>[ ]</code>, séparés par des virgules.</p>
+<p>Chaque habitude est un <strong>objet</strong> : une petite fiche entre accolades <code>{ }</code>. Chaque information de la fiche a un nom (<code>nom</code>, <code>emoji</code>) et une valeur.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Un objet « une fiche »</strong> Entre accolades. Chaque information a un nom, deux-points, puis sa valeur. Une virgule sépare deux informations.</p>
+<pre><code>const chien = { nom: &quot;Rex&quot;, age: 4 };</code></pre>
+<p>Ça se lit : « chien est une fiche. Son nom est Rex, son âge est 4 ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Une liste de fiches</strong> Une liste est entre crochets <code>[ ]</code>. Ici, une liste de deux animaux. Regarde bien la virgule à la fin de chaque ligne.</p>
+<pre><code>const MES_ANIMAUX = [
+  { nom: &quot;Rex&quot;, age: 4 },
+  { nom: &quot;Félix&quot;, age: 2 },
+];</code></pre>
+<p>Pour en avoir un troisième, on ajoute une ligne <strong>avant</strong> le <code>]</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>const</code> « donner un nom »</strong> <code>const</code> donne un nom à quelque chose, pour pouvoir s'en resservir plus tard.</p>
+<pre><code>const prenom = &quot;Léa&quot;;
+const age = 16;</code></pre>
+<p>Le nom ne contient ni espace ni accent. Pour plusieurs mots, on écrit <code>monPrenom</code> ou <code>MON_PRENOM</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les erreurs classiques dans une liste</strong></p>
+<div class="tw"><table><thead><tr><th>Ce que tu as écrit</th><th>Le problème</th></tr></thead><tbody><tr><td><code>{ nom: &quot;Rex&quot;, age: 4 }</code> sans virgule à la fin, suivi d'une autre ligne</td><td>il manque la virgule entre les deux fiches</td></tr><tr><td><code>{ nom: Rex, age: 4 },</code></td><td>il manque les guillemets autour de <code>Rex</code></td></tr><tr><td><code>{ nom: &quot;Rex, age: 4 },</code></td><td>le guillemet n'est pas refermé</td></tr><tr><td><code>{ nom &quot;Rex&quot;, age: 4 },</code></td><td>il manque les deux-points après <code>nom</code></td></tr><tr><td><code>{ nom: &quot;Rex&quot; age: 4 },</code></td><td>il manque la virgule entre les deux informations</td></tr><tr><td>une fiche écrite après <code>];</code></td><td>elle est en dehors de la liste</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Une apostrophe dans un texte</strong> Entre guillemets doubles, aucun problème : <code>&quot;Boire de l'eau&quot;</code>. C'est pour ça qu'on utilise toujours <code>&quot;</code> dans ce sujet, et jamais <code>'</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Taper un emoji</strong> Sur Windows : touche Windows + point. Sur Mac : Ctrl + Cmd + Espace. Un emoji est un texte : il lui faut des guillemets.</p>
+<p>Ou copie un de ceux-ci :</p>
+<div class="tw"><table><thead><tr><th>Thème</th><th>Emojis</th></tr></thead><tbody><tr><td>Sport</td><td>🏃 💪 ⚽ 🏀 🎾 🏊 🚴 🧗 🥊 🛹</td></tr><tr><td>École</td><td>📚 📝 📐 🔬 🌍 💻 🎒</td></tr><tr><td>Santé</td><td>💧 🥦 🍎 😴 🧘 🦷 🚿</td></tr><tr><td>Loisirs</td><td>🎸 🎹 🎨 🎮 📷 ♟️ 🧩 🎤</td></tr><tr><td>Maison</td><td>🧹 🛏️ 🍳 🌱 🗑️ 🐶 🐱</td></tr><tr><td>Les autres</td><td>📞 👵 💌 🤝 📵 💰</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Pas d'idée d'habitude ?</strong> Une bonne habitude est petite, et on sait dire le soir si elle est faite ou non.</p>
+<ul><li>Pour toi : dormir avant 23 h, prendre un petit-déjeuner, 10 minutes d'étirements, une heure sans téléphone.</li><li>Pour l'école : relire le cours du jour, apprendre 5 mots d'anglais, préparer son sac le soir.</li><li>Pour les autres : appeler ses grands-parents, aider à la cuisine, dire merci à quelqu'un.</li><li>Pour le plaisir : dessiner, jouer d'un instrument, prendre une photo, écrire une phrase.</li></ul>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> mettre tes propres habitudes dans <code>MES_HABITUDES</code>.</p>
+<ol><li>Remplace au moins une habitude par la tienne : son nom et son emoji.</li><li>Ajoute une <strong>quatrième</strong> ligne, sur le même modèle.</li></ol>
+<p>Les emojis ne s'affichent pas encore : c'est l'étape suivante.</p>
+<p><img src="img/etape2-liste.png" alt="Le résultat attendu : quatre habitudes dans la liste." loading="lazy"></p>
+<details><summary>Indice</summary>
+<p>Le plus simple pour ajouter une ligne : copie une ligne entière (Ctrl+C), colle-la juste en dessous (Ctrl+V), puis change les textes entre guillemets.</p>
+</details>
+</section>
+<section><h1 id="partie-2">Partie 2 : Une app qui réagit</h1>
+<h2 id="carte">Étape 3 : La carte d'une habitude</h2>
+<p>Une app est faite de <strong>composants</strong> : des morceaux d'écran qu'on réutilise, comme des briques de Lego. Le composant <code>CarteHabitude</code> dessine <strong>une</strong> habitude, et l'app s'en sert pour chaque habitude de ta liste. Change-le une fois : toutes les cartes changent.</p>
+<p>Une ligne est déjà écrite, celle qui affiche le nom :</p>
+<pre><code>&lt;Text style={stylesCarte.nom}&gt;{habitude.nom}&lt;/Text&gt;</code></pre>
+<ul><li><code>habitude.nom</code> veut dire « le nom écrit sur la fiche de cette habitude ».</li><li>Les accolades <code>{ }</code> disent : « n'affiche pas ce mot, affiche <strong>sa valeur</strong> ».</li><li><code>style={stylesCarte.nom}</code> donne la taille et la couleur. Les styles <code>stylesCarte.emoji</code> et <code>stylesCarte.case</code> sont prêts aussi.</li></ul>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Un composant « un morceau d'écran »</strong> C'est une fonction qui renvoie ce qu'il faut afficher. On l'écrit une fois, puis on s'en sert comme d'une balise.</p>
+<pre><code>function Salut() {
+  return &lt;Text&gt;Salut toi&lt;/Text&gt;;
+}
+
+&lt;Salut /&gt;</code></pre>
+<p>Son nom commence toujours par une <strong>majuscule</strong>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ce qu'un composant reçoit</strong> Les mots entre <code>({</code> et <code>})</code> sont les informations qu'on lui donne. On les appelle des <strong>props</strong>.</p>
+<pre><code>function Animal({ nom, age }) {
+  return &lt;Text&gt;{nom} a {age} ans&lt;/Text&gt;;
+}
+
+&lt;Animal nom=&quot;Rex&quot; age={4} /&gt;   // affiche : Rex a 4 ans</code></pre>
+<p>Ta carte reçoit <code>habitude</code> et <code>faite</code>. Les deux autres, <code>onPress</code> et <code>onLongPress</code>, sont déjà branchées.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Le point « l'information de cette fiche »</strong> On écrit le nom de la fiche, un point, puis le nom de l'information.</p>
+<pre><code>const animal = { nom: &quot;Rex&quot;, age: 4, couleur: &quot;brun&quot; };
+
+animal.nom      // &quot;Rex&quot;
+animal.age      // 4
+animal.couleur  // &quot;brun&quot;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Afficher une valeur : <code>{ }</code></strong> Dans une balise, les accolades disent : « ne recopie pas ce mot, va chercher sa valeur ».</p>
+<pre><code>const animal = { nom: &quot;Rex&quot;, age: 4 };
+
+&lt;Text&gt;animal.nom&lt;/Text&gt;      // affiche : animal.nom
+&lt;Text&gt;{animal.nom}&lt;/Text&gt;    // affiche : Rex</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Choisir entre deux : <code>question ? oui : non</code></strong> Si la réponse est vraie, on prend ce qui suit le <code>?</code>. Sinon, ce qui suit les deux-points.</p>
+<pre><code>&lt;Text&gt;{content ? &quot;😀&quot; : &quot;😢&quot;}&lt;/Text&gt;</code></pre>
+<p>Ça se lit : « content ? Si oui, le sourire. Sinon, la larme ». Il faut les trois morceaux, et des guillemets autour des emojis.</p>
+<div class="tw"><table><thead><tr><th><code>content</code> vaut</th><th>L'écran affiche</th></tr></thead><tbody><tr><td><code>true</code></td><td>😀</td></tr><tr><td><code>false</code></td><td>😢</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Donner un style tout prêt</strong> <code>style={...}</code> avec des accolades, et pas de guillemets.</p>
+<pre><code>&lt;Text style={styles.grand}&gt;Bonjour&lt;/Text&gt;</code></pre>
+<p>Les styles de la carte sont écrits sous la fonction : <code>stylesCarte.emoji</code>, <code>stylesCarte.nom</code> et <code>stylesCarte.case</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Où écrire ta ligne ?</strong> Dans la boîte <code>&lt;Pressable&gt;</code>, donc entre <code>&lt;Pressable ...&gt;</code> et <code>&lt;/Pressable&gt;</code>. L'ordre des lignes est l'ordre à l'écran, de gauche à droite.</p>
+<p>Les notes entre <code>{/*</code> et <code>*/}</code> sont des commentaires. N'écris pas dedans : écris sur une nouvelle ligne, ou efface la note.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les emojis des cases</strong> Copie-les d'ici : <code>✅</code> et <code>⬜</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ça ne marche pas ?</strong></p>
+<div class="tw"><table><thead><tr><th>Ce que tu vois</th><th>Ce qu'il faut vérifier</th></tr></thead><tbody><tr><td>« habitude.emoji » écrit en toutes lettres</td><td>il manque les accolades <code>{ }</code></td></tr><tr><td>l'emoji est tout petit</td><td>le style n'est pas le bon</td></tr><tr><td>rien du tout</td><td>as-tu écrit dans une note <code>{/* */}</code> ?</td></tr><tr><td>toucher la carte ne fait rien</td><td>c'est normal, c'est l'étape 4</td></tr></tbody></table></div>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> ajouter deux lignes à la carte, là où il est écrit « À COMPLÉTER ». Tu peux effacer ces deux notes.</p>
+<ol><li>Avant le nom : un <code>&lt;Text&gt;</code> qui affiche l'emoji de l'habitude.</li><li>Après le nom : un <code>&lt;Text&gt;</code> qui affiche <code>&quot;✅&quot;</code> si <code>faite</code> est vrai, sinon <code>&quot;⬜&quot;</code>.</li></ol>
+<p>Toucher une carte ne coche rien pour l'instant : c'est l'étape suivante.</p>
+<p><img src="img/etape3-cartes.png" alt="Le résultat attendu : quatre cartes, avec emoji, nom et case vide." loading="lazy"></p>
+<details><summary>Indice 1</summary>
+<p>Pour l'emoji, copie la ligne du nom et colle-la au-dessus. Puis remplace <code>nom</code> par <code>emoji</code>, aux deux endroits.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Pour la case, complète les trous :</p>
+<pre><code>&lt;Text style={stylesCarte.case}&gt;{____ ? &quot;✅&quot; : &quot;____&quot;}&lt;/Text&gt;</code></pre>
+</details>
+<h2 id="cocher">Étape 4 : Cocher une habitude</h2>
+<p>Une <strong>fonction</strong> est une consigne à laquelle on donne un nom. On lui donne des informations entre parenthèses, et elle <strong>renvoie</strong> une réponse avec <code>return</code>.</p>
+<p>Quand tu touches une carte, l'app appelle la fonction <code>basculer</code>. Pour l'instant, elle renvoie l'habitude sans rien changer. À toi de lui apprendre à <strong>choisir</strong>.</p>
+<p>Tu as trois fonctions toutes prêtes :</p>
+<div class="tw"><table><thead><tr><th>Fonction</th><th>Ce qu'elle fait</th></tr></thead><tbody><tr><td><code>estFaite(habitude, jour)</code></td><td>répond vrai ou faux : l'habitude est-elle cochée ?</td></tr><tr><td><code>ajouterJour(habitude, jour)</code></td><td>donne l'habitude <strong>cochée</strong></td></tr><tr><td><code>enleverJour(habitude, jour)</code></td><td>donne l'habitude <strong>décochée</strong></td></tr></tbody></table></div>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Une fonction « une consigne qui a un nom »</strong></p>
+<pre><code>function direBonjour(prenom) {
+  return &quot;Bonjour &quot; + prenom;
+}</code></pre>
+<ul><li><code>function</code> : « voici une nouvelle consigne ».</li><li><code>direBonjour</code> : son nom.</li><li><code>(prenom)</code> : l'information dont elle a besoin.</li><li><code>{ }</code> : le début et la fin de la consigne.</li><li><code>return</code> : la réponse qu'elle donne.</li></ul>
+</blockquote>
+<blockquote><p>🧰 <strong>Appeler une fonction « s'en servir »</strong> On écrit son nom, puis les informations entre parenthèses, dans le même ordre.</p>
+<pre><code>direBonjour(&quot;Léa&quot;)   // &quot;Bonjour Léa&quot;
+direBonjour(&quot;Noé&quot;)   // &quot;Bonjour Noé&quot;</code></pre>
+<p>S'il y a deux informations, une virgule les sépare : <code>additionner(3, 5)</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>return</code> « ma réponse est... »</strong> La fonction donne sa réponse <strong>et s'arrête</strong>. Ce qui est écrit en dessous n'est pas lu.</p>
+<pre><code>function test() {
+  return &quot;un&quot;;
+  return &quot;deux&quot;;   // jamais lu
+}</code></pre>
+<p>C'est pour ça qu'il faut effacer l'ancien <code>return</code> quand on écrit le sien en dessous.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>true</code> et <code>false</code> « vrai et faux »</strong> Certaines fonctions répondent à une question. Leur réponse est <code>true</code> (vrai) ou <code>false</code> (faux), rien d'autre.</p>
+<pre><code>estOuverte(porte)   // true si la porte est ouverte, false sinon</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>if</code> et <code>else</code> « si... sinon... »</strong> L'ordinateur pose la question entre parenthèses. Si c'est vrai, il fait le premier bloc. Sinon, il fait le second. Jamais les deux.</p>
+<pre><code>function ouvrirOuFermer(porte) {
+  if (estOuverte(porte)) {
+    return fermer(porte);
+  } else {
+    return ouvrir(porte);
+  }
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Passer du français au code</strong> Écris d'abord ta phrase en français, puis traduis morceau par morceau.</p>
+<div class="tw"><table><thead><tr><th>En français</th><th>En code</th></tr></thead><tbody><tr><td>Si</td><td><code>if</code></td></tr><tr><td>la porte est ouverte</td><td><code>(estOuverte(porte))</code></td></tr><tr><td>alors</td><td><code>{</code></td></tr><tr><td>la réponse est la porte fermée</td><td><code>return fermer(porte);</code></td></tr><tr><td>sinon</td><td><code>} else {</code></td></tr><tr><td>la réponse est la porte ouverte</td><td><code>return ouvrir(porte);</code></td></tr><tr><td>fin</td><td><code>}</code></td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Compter les accolades et les parenthèses</strong> Un <code>if</code> avec un <code>else</code> a besoin de <strong>deux</strong> paires d'accolades, en plus de celle de la fonction. Pour la question, il y a souvent deux parenthèses à la fin : une ferme la fonction appelée, l'autre ferme le <code>if</code>.</p>
+<p>Clique juste à côté d'une accolade : l'éditeur entoure celle qui va avec.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Pourquoi les lignes sont décalées ?</strong> Ce qui est dans un bloc est décalé de deux espaces. L'ordinateur s'en moque, mais toi, tu vois tout de suite ce qui est dans quoi. La touche Tab, à gauche du A, ajoute le décalage.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ça ne marche pas ?</strong></p>
+<div class="tw"><table><thead><tr><th>Ce que tu vois</th><th>Ce qu'il faut vérifier</th></tr></thead><tbody><tr><td>toucher la carte ne fait rien</td><td>les deux réponses sont peut-être inversées, ou l'ancien <code>return</code> est resté au-dessus</td></tr><tr><td>« ... n'existe pas »</td><td>une majuscule au mauvais endroit dans un nom de fonction</td></tr><tr><td>il manque une parenthèse</td><td>compte-les sur la ligne du <code>if</code></td></tr></tbody></table></div>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> compléter <code>basculer</code>. En français, ça donne :</p>
+<blockquote><p><strong>Si</strong> l'habitude est faite, renvoie l'habitude décochée. <strong>Sinon</strong>, renvoie l'habitude cochée.</p>
+</blockquote>
+<p>Efface la ligne <code>return habitude;</code> et écris ton <code>if</code> et ton <code>else</code> à la place.</p>
+<p>Ensuite, touche une carte dans le téléphone : ✅. Touche-la encore : ⬜. Ton app réagit !</p>
+<p><img src="img/etape4-coche.png" alt="Le résultat attendu : « Lire 10 pages » est cochée ✅." loading="lazy"></p>
+<details><summary>Indice 1</summary>
+<p>C'est le même code que la porte de la boîte à outils. La question est <code>estFaite(habitude, jour)</code>.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Complète les trous :</p>
+<pre><code>if (estFaite(habitude, jour)) {
+  return ____(habitude, jour);
+} else {
+  return ____(habitude, jour);
+}</code></pre>
+<p>Rien ne se passe quand tu touches une carte ? Tu as peut-être inversé les deux.</p>
+</details>
+<h2 id="compteur">Étape 5 : Le compteur du jour</h2>
+<p>Dernière ligne de code du sujet : un compteur en haut de la liste, qui dit combien d'habitudes tu as faites.</p>
+<p>L'app calcule déjà les deux nombres et les donne à ton composant <code>Compteur</code> : <code>faites</code>, le nombre d'habitudes cochées, et <code>total</code>, le nombre d'habitudes. Pour l'instant, il renvoie <code>null</code>, c'est-à-dire <strong>rien</strong> : rien ne s'affiche.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Mélanger des valeurs et du texte</strong> Entre accolades, la valeur. En dehors, du texte normal, recopié tel quel, espaces compris.</p>
+<pre><code>return &lt;Text&gt;Il reste {vies} vies sur {maximum}&lt;/Text&gt;;</code></pre>
+<p>Si <code>vies</code> vaut 2 et <code>maximum</code> vaut 5, l'écran affiche : « Il reste 2 vies sur 5 ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>null</code> « rien »</strong> Un composant qui renvoie <code>null</code> n'affiche rien. Ce n'est pas une erreur : c'est une place vide qui attend ton code.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>return</code> et <code>&lt;Text&gt;</code> sur la même ligne</strong> Si <code>return</code> est seul sur sa ligne, l'ordinateur croit que la réponse est « rien ». L'écran reste vide, <strong>sans message d'erreur</strong>.</p>
+<pre><code>return &lt;Text&gt;Bien&lt;/Text&gt;;</code></pre>
+<p>Si c'est trop long, on ouvre une parenthèse sur la ligne du <code>return</code> :</p>
+<pre><code>return (
+  &lt;Text&gt;Bien aussi&lt;/Text&gt;
+);</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Une accolade par valeur</strong></p>
+<div class="tw"><table><thead><tr><th>Le code</th><th>L'écran, si <code>a</code> vaut 1 et <code>b</code> vaut 4</th></tr></thead><tbody><tr><td><code>{a} sur {b}</code></td><td>1 sur 4</td></tr><tr><td><code>a sur b</code></td><td>a sur b</td></tr><tr><td><code>{a / b}</code></td><td>0.25 (l'ordinateur a fait la division)</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Le point-virgule <code>;</code></strong> Il marque la fin d'une consigne, comme un point à la fin d'une phrase. Il va tout au bout, après <code>&lt;/Text&gt;</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>L'état « ce que l'app garde en tête »</strong> Les habitudes cochées sont l'<strong>état</strong> de ton app. Quand tu touches une carte, l'état change, et React redessine l'écran avec les nouvelles valeurs. C'est pour ça que ton compteur suit tout seul : tu décris ce qu'il faut afficher, React s'occupe du reste.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Décorer ton compteur</strong> Tu peux ajouter du texte ou un emoji autour des valeurs. Et dans <code>stylesCompteur</code>, sous la fonction, change <code>fontSize</code>, <code>color</code> ou <code>textAlign</code>, comme à l'étape 1.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> remplacer <code>null</code> par un <code>&lt;Text&gt;</code> qui affiche <code>faites</code>, une barre <code>/</code>, puis <code>total</code>. Par exemple : « 1 / 4 aujourd'hui ».</p>
+<p>Donne-lui le style tout prêt, <code>stylesCompteur.texte</code>, comme à l'étape 3.</p>
+<p>Coche et décoche des habitudes : le compteur suit tout seul. C'est la magie de React : quand une valeur change, l'écran se redessine.</p>
+<p><img src="img/etape5-compteur.png" alt="Le résultat attendu : « 1 / 4 aujourd'hui » en haut de la liste." loading="lazy"></p>
+<details><summary>Indice</summary>
+<p>Complète les trous :</p>
+<pre><code>return &lt;Text style={stylesCompteur.texte}&gt;{____} / {____} aujourd'hui&lt;/Text&gt;;</code></pre>
+</details>
+</section>
+<section><h1 id="partie-3">Partie 3 : De ton écran à ta poche</h1>
+<h2 id="telephone">Étape 6 : L'app dans ta poche</h2>
+<p>Jusqu'ici, ton app tournait dans un téléphone dessiné. Place au vrai. Les développeurs testent leur app avec <strong>Expo Go</strong>, une application qui fait tourner ton code sur ton téléphone, sans passer par les stores.</p>
+<p>On utilise <strong>Expo Snack</strong>, un éditeur en ligne relié à Expo Go.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Expo Go, Snack, QR code : qui fait quoi ?</strong></p>
+<div class="tw"><table><thead><tr><th>Nom</th><th>Où ?</th><th>À quoi ça sert</th></tr></thead><tbody><tr><td><strong>Expo Go</strong></td><td>sur ton téléphone</td><td>ouvre et fait tourner ton app</td></tr><tr><td><strong>Expo Snack</strong></td><td>dans le navigateur de l'ordinateur</td><td>garde ton code et l'envoie au téléphone</td></tr><tr><td><strong>QR code</strong></td><td>sur l'écran de l'ordinateur</td><td>dit à ton téléphone quelle app ouvrir</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Copier tout ton code dans Snack</strong></p>
+<ol><li>Dans l'éditeur de l'atelier, clique sur <strong>📲 Sur mon téléphone</strong>, puis sur <strong>📋 Copier mon App.js</strong>.</li><li>Dans Snack, clique dans le fichier <code>App.js</code>.</li><li>Ctrl + A : tout est sélectionné. Puis Ctrl + V : ton code prend la place.</li></ol>
+<p>Si tu oublies le Ctrl + A, les deux codes se mélangent et rien ne marche. Refais simplement les étapes 2 et 3.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Scanner le QR code</strong> Dans Snack, clique sur <strong>My Device</strong>.</p>
+<ul><li><strong>iPhone</strong> : ouvre l'<strong>appareil photo</strong>, vise le code, touche le lien qui apparaît.</li><li><strong>Android</strong> : ouvre <strong>Expo Go</strong>, puis touche « Scan QR code ».</li></ul>
+</blockquote>
+<blockquote><p>🧰 <strong>Dépannage</strong></p>
+<div class="tw"><table><thead><tr><th>Ce que tu vois</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td>« Add dependency » ou un module manquant</td><td>clique sur <strong>Add dependency</strong>, autant de fois que Snack le demande</td></tr><tr><td>le téléphone charge sans fin</td><td>vérifie que le téléphone a du réseau, ferme Expo Go et rescanne</td></tr><tr><td>« incompatible with this version of Expo Go »</td><td>mets Expo Go à jour dans le store, ou appelle un encadrant</td></tr><tr><td>« Property 'xxx' doesn't exist » ou « xxx is not defined »</td><td>le mot <code>xxx</code> n'existe pas : faute de frappe, majuscule, ou texte sans guillemets</td></tr><tr><td>« Cannot read property 'xxx' of undefined »</td><td>ce qui est juste avant <code>.xxx</code> est vide : vérifie le nom de la variable devant le point</td></tr><tr><td>« Text strings must be rendered within a Text component »</td><td>un texte traîne en dehors d'un <code>&lt;Text&gt;</code>. L'ordinateur le pardonne, pas le téléphone</td></tr><tr><td>l'app affichée n'est pas la tienne</td><td>ton code n'est pas collé dans Snack : recommence le copier-coller</td></tr><tr><td>un écran rouge</td><td>lis la première ligne, elle donne souvent le numéro de ligne</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Partager ton app</strong> Avec un compte gratuit, Snack peut enregistrer ton projet et te donner un lien. Tes amis l'ouvrent avec Expo Go. Ce n'est pas obligatoire aujourd'hui.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> faire tourner <strong>ton</strong> app sur un vrai téléphone.</p>
+<ol><li>Sur ton téléphone, installe <strong>Expo Go</strong> depuis l'App Store ou le Play Store.</li><li>Dans l'éditeur, clique sur <strong>📲 Sur mon téléphone</strong> et suis les étapes : ouvrir Snack, y coller ton <code>App.js</code>, scanner le QR code.</li><li>Coche tes habitudes avec ton doigt : c'est ton code qui tourne.</li></ol>
+<p>Montre ton app qui tourne sur le téléphone à un encadrant.</p>
+<p>Si tu fermes l'app et que tu la rouvres, tes coches ont disparu. C'est normal : lui apprendre à se souvenir est l'une des features de la suite, « Ne rien oublier ».</p>
+<p>Pas de téléphone, ou pas de place pour une application ? Fais-le avec ton voisin sur son téléphone, ou utilise l'aperçu <strong>Web</strong> de Snack.</p>
+<p>Plus tard, chaque feature que tu ajoutes peut aller sur ton téléphone de la même façon : recopie ton <code>App.js</code> dans Snack. La photo et la secousse sont bien plus drôles avec un vrai téléphone.</p>
+<details><summary>Le QR code ne marche pas ?</summary>
+<p>L'ordinateur et le téléphone n'ont pas besoin d'être sur le même Wi-Fi : Snack passe par internet. Vérifie que ton téléphone a du réseau (la 4G suffit). Sur iPhone, scanne le QR code avec l'appareil photo, pas avec Expo Go.</p>
+</details>
+<h2 id="stores">Étape 7 : Publier sur les stores</h2>
+<p>Expo Go, c'est pour tester. Pour que n'importe qui puisse télécharger ton app, elle doit être publiée sur l'<strong>App Store</strong> (iPhone) et le <strong>Play Store</strong> (Android). Voici comment ça se passe.</p>
+<p><strong>1. Un compte développeur.</strong> Apple demande 99 $ par an ; Google demande 25 $, payés une seule fois. Il faut être majeur, ou passer par le compte d'un parent.</p>
+<p><strong>2. Fabriquer l'app.</strong> Ton code doit devenir un fichier d'installation : un <code>.ipa</code> pour iPhone, un <code>.aab</code> pour Android. Le service <strong>EAS Build</strong> d'Expo le fabrique dans le cloud, avec la commande <code>npx eas-cli build</code>. Pas besoin de Mac pour une app iPhone.</p>
+<p><strong>3. La fiche du store.</strong> Un nom, une icône, une description, des captures d'écran, et une <strong>politique de confidentialité</strong> : une page qui dit quelles données l'app collecte et ce qu'elle en fait. Si une app utilise la caméra ou la position (deux des features de la suite), chaque permission doit être expliquée par une phrase, que le téléphone affiche dans la fenêtre « Autoriser ». Ces phrases sont dans <code>app.json</code> (ouvre-le avec <strong>🗂 Voir tout le projet</strong>).</p>
+<p><strong>4. La vérification.</strong> Apple et Google vérifient chaque app avant de la publier : qu'elle marche, qu'elle ne trompe pas les utilisateurs, qu'elle respecte leurs règles. Chez Apple, ça prend en général un à deux jours. Une app refusée revient avec la raison du refus, on corrige et on renvoie.</p>
+<p><strong>5. La mise à jour.</strong> Chaque nouvelle version repasse par la fabrication et la vérification. Expo propose aussi des mises à jour <strong>à distance</strong> (EAS Update) pour corriger le JavaScript sans tout republier.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Les mots des stores</strong></p>
+<div class="tw"><table><thead><tr><th>Mot</th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td><strong>Store</strong></td><td>le magasin d'apps : App Store pour iPhone, Play Store pour Android</td></tr><tr><td><strong>Compte développeur</strong></td><td>le compte payant qui donne le droit de publier</td></tr><tr><td><strong>Build</strong></td><td>la transformation de ton code en fichier d'installation</td></tr><tr><td><strong><code>.ipa</code></strong></td><td>le fichier d'installation pour iPhone</td></tr><tr><td><strong><code>.aab</code></strong></td><td>le fichier d'installation pour Android</td></tr><tr><td><strong>Cloud</strong></td><td>des ordinateurs loin de chez toi, qu'on utilise par internet</td></tr><tr><td><strong>Fiche</strong></td><td>la page de ton app dans le store : nom, icône, images, description</td></tr><tr><td><strong>Permission</strong></td><td>l'autorisation d'utiliser la caméra, le GPS, les contacts...</td></tr><tr><td><strong>Données personnelles</strong></td><td>tout ce qui parle de quelqu'un : son nom, sa position, ses photos</td></tr><tr><td><strong>Version</strong></td><td>un numéro qui augmente à chaque mise à jour, par exemple 1.0 puis 1.1</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Le chemin d'une app, en une ligne</strong> Écrire le code → tester sur son téléphone → fabriquer le fichier → remplir la fiche → attendre la vérification → en ligne → préparer la mise à jour.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Pourquoi une app est refusée</strong> Les raisons les plus courantes : elle plante, elle demande une permission sans dire pourquoi, ses images ne montrent pas la vraie app, elle copie une autre app, ou il manque la politique de confidentialité.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Répondre au quiz</strong> Toutes les réponses sont dans le texte au-dessus. Une question demande <strong>3 réponses</strong> : c'est écrit à côté. Tu t'es trompé ? Relis le paragraphe et réessaie.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> répondre aux cinq questions.</p>
+<h4 class="quiz">Le prix d'un compte développeur</h4>
+<blockquote><p>Combien coûte un compte développeur pour publier une app ?</p>
+</blockquote>
+<ul><li>A. Rien, c'est gratuit sur les deux stores</li><li>B. 25 $ une fois chez Google, 99 $ par an chez Apple</li><li>C. 99 $ une fois chez Google et chez Apple</li><li>D. 1 € par téléchargement de l'app</li></ul>
+<h4 class="quiz">Ce que fabrique EAS Build</h4>
+<blockquote><p>Que fabrique EAS Build ?</p>
+</blockquote>
+<ul><li>A. Le fichier d'installation à envoyer aux stores (.ipa ou .aab)</li><li>B. Le QR code à scanner avec Expo Go</li><li>C. La fiche du store, avec les captures d'écran</li><li>D. Un site web qui copie l'app</li></ul>
+<h4 class="quiz">Une app qui utilise la caméra</h4>
+<blockquote><p>Ton app utilise la caméra. Que dois-tu fournir ?</p>
+</blockquote>
+<ul><li>A. Rien : toutes les apps ont accès à la caméra</li><li>B. Une phrase qui explique à l'utilisateur pourquoi l'app a besoin de la caméra</li><li>C. Une photo de ta carte d'identité</li><li>D. Le code source de l'app</li></ul>
+<h4 class="quiz">La fiche d'une app sur le store</h4>
+<blockquote><p>Que demande la fiche d'une app sur le store ? (3 réponses)</p>
+</blockquote>
+<ul><li>A. Une icône</li><li>B. Des captures d'écran</li><li>C. Une politique de confidentialité</li><li>D. Le code source de l'app</li></ul>
+<h4 class="quiz">Avant d'apparaître sur l'App Store</h4>
+<blockquote><p>Tu envoies ton app à Apple. Que se passe-t-il ensuite ?</p>
+</blockquote>
+<ul><li>A. Elle est en ligne dans la minute</li><li>B. Elle est vérifiée par Apple avant d'être publiée, souvent en un à deux jours</li><li>C. Elle doit être validée par un ministère</li><li>D. Elle n'est visible que par tes amis pendant un an</li></ul>
+<h2>🎉 Ton app est finie !</h2>
+<p>Bravo : tu as fini le sujet ! Tu as utilisé du texte, des couleurs, une liste, des objets, une fonction et un <code>if</code>. Ce sont les bases de <strong>tous</strong> les langages de programmation. Ton app tourne sur un vrai téléphone, et tu sais ce qu'il faut pour la publier.</p>
+<p>Les apps que tu utilises tous les jours sont faites des mêmes briques, avec beaucoup plus d'écrans et de développeurs. Pour aller plus loin, le tutoriel officiel d'Expo, sur docs.expo.dev, part de zéro et va jusqu'à la publication. Tu peux aussi essayer Flutter, l'autre grand framework qui code une app une fois pour iPhone et Android, avec le langage Dart.</p>
+<p><strong>Emporte ton travail :</strong> clique sur <strong>⬇ Emporter</strong>, en haut de l'éditeur, puis sur <strong>💻 L'éditeur complet</strong>. Chez toi, dézippe le dossier et double-clique sur <code>OUVRE-MOI.html</code> : tu retrouves ton code et le téléphone, sans internet. Le dossier <code>projet-expo</code> est ton app comme un vrai projet Expo, avec un <code>LISEZMOI.txt</code>. Pense à le refaire à la fin de la séance, avec tes features.</p>
+<p><strong>Et maintenant ?</strong> Dis-nous ce que tu as pensé de l'atelier, juste en dessous. Ça ouvre l'<strong>atelier des features</strong> : des améliorations au choix, 🟢 faciles ou 🟡 moyennes, et des 🔴 <strong>objectifs difficiles</strong> si tu veux te mesurer à du code de pro.</p>
+</section>
+<section><h1 id="partie-4">Partie 4 : L'atelier des features</h1>
+<p>Ton app est finie. Maintenant, tu l'améliores avec les <strong>features</strong> de ton choix, dans l'ordre que tu veux. Chacune a son bouton dans le menu <strong>✨ Features</strong> de l'éditeur.</p>
+<div class="tw"><table><thead><tr><th>Niveau</th><th>Les features</th></tr></thead><tbody><tr><td>🟢 <strong>Facile</strong> : quelques lignes, avec ce que tu sais déjà</td><td>Tes couleurs · Le téléphone vibre · Bravo !</td></tr><tr><td>🟡 <strong>Moyen</strong> : une seule nouvelle idée</td><td>La barre de progression · Un message au hasard · Supprimer une habitude · Ajouter une habitude · Ne rien oublier · Où es-tu ?</td></tr><tr><td>🔴 <strong>Objectif difficile</strong> : plusieurs nouvelles idées à la fois</td><td>Choisis ton emoji · La série 🔥 · La semaine en 7 cases · La photo preuve · Secoue ton téléphone</td></tr><tr><td>⭐ <strong>Libre</strong></td><td>Ton idée à toi</td></tr></tbody></table></div>
+<p>Commence par une 🟢, puis une 🟡. Les deux plus utiles : <strong>Ajouter une habitude</strong> et <strong>Ne rien oublier</strong>.</p>
+<p><strong>Les 🔴 sont de vrais défis.</strong> Ce sont les fonctions des apps que tu utilises tous les jours, et elles demandent du code de développeur. Personne n'est obligé d'en faire une, et en finir <strong>une seule</strong> est déjà un exploit. Mettez-vous à deux, prenez votre temps, appelez un encadrant. Tu pourras aussi les continuer chez toi. Trois features 🟡 ont aussi leur <strong>🔴 défi</strong> : les refaire sans l'aide fournie.</p>
+<p><strong>Les capteurs du téléphone.</strong> Trois features utilisent le <strong>GPS</strong>, la <strong>caméra</strong> et l'<strong>accéléromètre</strong>, qui sent les mouvements. Ces données sont personnelles : l'app doit donc <strong>demander la permission</strong>, et tu peux toujours refuser. C'est la fenêtre « Autoriser » que tu as déjà vue cent fois.</p>
+<h2 id="couleurs">🟢 Tes couleurs</h2>
+<p>L'objet <code>MON_THEME</code> donne les couleurs de toute l'app : le fond, les cartes, la couleur d'accent (celle du compteur) et le texte. Change une couleur ici, et elle change partout.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Comment marche un code couleur</strong> <code>#</code> suivi de 6 chiffres ou lettres : deux pour le rouge, deux pour le vert, deux pour le bleu. <code>00</code> veut dire « pas du tout », <code>ff</code> veut dire « à fond ».</p>
+<div class="tw"><table><thead><tr><th>Code</th><th>Rouge</th><th>Vert</th><th>Bleu</th><th>Résultat</th></tr></thead><tbody><tr><td><code>&quot;#ff0000&quot;</code></td><td>à fond</td><td>non</td><td>non</td><td>rouge</td></tr><tr><td><code>&quot;#ffff00&quot;</code></td><td>à fond</td><td>à fond</td><td>non</td><td>jaune</td></tr><tr><td><code>&quot;#000000&quot;</code></td><td>non</td><td>non</td><td>non</td><td>noir</td></tr><tr><td><code>&quot;#ffffff&quot;</code></td><td>à fond</td><td>à fond</td><td>à fond</td><td>blanc</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Éclaircir ou foncer une couleur</strong> Vers <code>f</code>, c'est plus clair. Vers <code>0</code>, c'est plus foncé. Par exemple, <code>&quot;#0984e3&quot;</code> est un bleu. <code>&quot;#74b9ff&quot;</code> est plus clair, <code>&quot;#064b82&quot;</code> plus foncé.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Des couleurs à piocher</strong></p>
+<div class="tw"><table><thead><tr><th>Pour un fond clair</th><th>Pour un fond foncé</th><th>Pour l'accent</th></tr></thead><tbody><tr><td><code>&quot;#dff9fb&quot;</code> bleu glacé</td><td><code>&quot;#2d3436&quot;</code> gris foncé</td><td><code>&quot;#e17055&quot;</code> orange</td></tr><tr><td><code>&quot;#ffeaa7&quot;</code> jaune pâle</td><td><code>&quot;#130f40&quot;</code> bleu nuit</td><td><code>&quot;#0984e3&quot;</code> bleu</td></tr><tr><td><code>&quot;#fab1a0&quot;</code> pêche</td><td><code>&quot;#1e272e&quot;</code> presque noir</td><td><code>&quot;#00b894&quot;</code> vert</td></tr><tr><td><code>&quot;#dfe6e9&quot;</code> gris clair</td><td><code>&quot;#2c003e&quot;</code> violet nuit</td><td><code>&quot;#e84393&quot;</code> rose vif</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Quelle couleur va où ?</strong></p>
+<div class="tw"><table><thead><tr><th>Réglage</th><th>Ce qu'il colore</th></tr></thead><tbody><tr><td><code>fond</code></td><td>tout l'arrière-plan</td></tr><tr><td><code>carte</code></td><td>le fond de chaque habitude</td></tr><tr><td><code>accent</code></td><td>le compteur, et les boutons que tu ajouteras</td></tr><tr><td><code>texte</code></td><td>l'écriture</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Lisible ?</strong> Un texte foncé sur un fond clair, ou l'inverse. Gris sur gris, personne ne lit. Le test : recule d'un mètre. Tu arrives encore à lire ?</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Choisir des couleurs qui vont ensemble</strong> Deux couleurs calmes pour le fond et les cartes, <strong>une seule</strong> couleur vive pour l'accent. C'est la recette de la plupart des apps.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> donner à ton app ses couleurs. Change les quatre valeurs de <code>MON_THEME</code> : le fond, les cartes (plus de blanc), l'accent et le texte. Tout doit rester lisible.</p>
+<p><img src="img/feature-couleurs.png" alt="Un exemple : un fond bleu très clair, des cartes jaune pâle et un accent orange." loading="lazy"></p>
+<p><strong>Pour aller plus loin :</strong> un <strong>mode sombre</strong>. Écris un deuxième objet, <code>THEME_SOMBRE</code>, avec des couleurs foncées, et essaie-le en le mettant à la place de <code>MON_THEME</code>.</p>
+<details><summary>Indice</summary>
+<p>Change seulement les quatre textes entre guillemets de <code>MON_THEME</code>, comme la couleur de l'étape 1.</p>
+</details>
+<h2 id="vibration">🟢 Le téléphone vibre</h2>
+<p>Une petite vibration quand on coche une habitude, c'est satisfaisant. Quand tu touches une carte, l'app appelle ta fonction <code>quandOnCoche(faite)</code> : <code>faite</code> vaut <code>true</code> si l'habitude vient d'être cochée, <code>false</code> si elle vient d'être décochée.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>Vibration</code></strong> <code>Vibration.vibrate(100)</code> fait vibrer le téléphone pendant 100 millisecondes. Il y a 1000 millisecondes dans une seconde.</p>
+<div class="tw"><table><thead><tr><th>Durée</th><th>L'effet</th></tr></thead><tbody><tr><td><code>30</code></td><td>un petit tic</td></tr><tr><td><code>100</code></td><td>une vibration nette</td></tr><tr><td><code>500</code></td><td>une demi-seconde, comme un message</td></tr><tr><td><code>2000</code></td><td>deux secondes, vite agaçant</td></tr></tbody></table></div>
+<p>Sur iPhone, la durée est toujours la même, environ une demi-seconde, quel que soit ton nombre.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Un rythme</strong> Une liste de nombres : attendre, vibrer, attendre, vibrer... <code>Vibration.vibrate([0, 50, 100, 50])</code> fait deux petits coups.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>if</code> tout seul</strong> Comme à l'étape 4, mais sans <code>else</code> : si c'est faux, il ne se passe rien.</p>
+<pre><code>if (gagne) {
+  console.log(&quot;Bravo !&quot;);
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Pas besoin de <code>=== true</code></strong> Quand une valeur est déjà vrai ou faux, elle <strong>est</strong> la question. <code>if (gagne)</code> se lit « si c'est gagné ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Le contraire : <code>!</code></strong> Un point d'exclamation devant une valeur veut dire « pas ». <code>if (!gagne)</code> se lit « si ce n'est pas gagné ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Regarder ce qui se passe : <code>console.log</code></strong> <code>console.log(valeur)</code> écrit la valeur dans l'onglet <strong>Console</strong>, sous l'éditeur. C'est le meilleur moyen de savoir si ta fonction est appelée, et avec quoi.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>quandOnCoche(faite)</code>. Le téléphone vibre quand on coche une habitude, mais pas quand on la décoche.</p>
+<p>Lance les <strong>Tests</strong>, puis touche une carte : le téléphone dessiné tremble. Sur ton vrai téléphone (étape 6), tu le sens dans ta main.</p>
+<details><summary>Indice</summary>
+<p>Un <code>if</code> sur <code>faite</code>, et à l'intérieur, un appel à <code>Vibration.vibrate</code> avec une durée courte.</p>
+</details>
+<h2 id="bravo">🟢 Bravo !</h2>
+<p>Tout est coché ? Ça se fête. Tu vas afficher un message, mais <strong>seulement</strong> quand toutes les habitudes sont faites.</p>
+<p>Ton composant <code>Bravo</code> reçoit les deux mêmes nombres que le compteur : <code>faites</code> et <code>total</code>.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>===</code> « est égal à »</strong> Trois signes égal, pour poser la question « est-ce pareil ? ».</p>
+<pre><code>if (score === 100) {
+  return &lt;Text&gt;Partie parfaite&lt;/Text&gt;;
+}
+return null;</code></pre>
+<p>Si la réponse est non, l'ordinateur continue et renvoie <code>null</code> : rien ne s'affiche.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>=</code> ou <code>===</code> ?</strong> <code>=</code> <strong>range</strong> une valeur : <code>const score = 100</code>. <code>===</code> <strong>compare</strong> deux valeurs : <code>score === 100</code>. Dans un <code>if</code>, c'est toujours une comparaison.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Toutes les comparaisons</strong></p>
+<div class="tw"><table><thead><tr><th>Signe</th><th>La question</th><th>Exemple vrai</th></tr></thead><tbody><tr><td><code>===</code></td><td>est égal à ?</td><td><code>5 === 5</code></td></tr><tr><td><code>!==</code></td><td>est différent de ?</td><td><code>5 !== 3</code></td></tr><tr><td><code>&gt;</code></td><td>est plus grand que ?</td><td><code>5 &gt; 3</code></td></tr><tr><td><code>&lt;</code></td><td>est plus petit que ?</td><td><code>3 &lt; 5</code></td></tr><tr><td><code>&gt;=</code></td><td>est plus grand ou égal à ?</td><td><code>5 &gt;= 5</code></td></tr><tr><td><code>&lt;=</code></td><td>est plus petit ou égal à ?</td><td><code>3 &lt;= 5</code></td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>L'ordre des <code>return</code></strong> La fonction s'arrête au premier <code>return</code> qu'elle rencontre. Le cas particulier va donc <strong>en premier</strong>, dans le <code>if</code>. Le cas normal va en dernier.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Deux questions à la fois : <code>&amp;&amp;</code> et <code>||</code></strong> <code>&amp;&amp;</code> veut dire « et » : les deux doivent être vraies. <code>||</code> veut dire « ou » : une seule suffit.</p>
+<pre><code>if (age &gt; 12 &amp;&amp; age &lt; 20) {
+  console.log(&quot;ado&quot;);
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Des idées de messages</strong> 🎉 🏆 🔥 👏 🥳 ⭐ 🚀 💯 « Journée parfaite », « Tu as tout fait », « À demain ! ».</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> au-dessus de <code>return null;</code>, ajoute un <code>if</code>. Si <code>faites</code> est égal à <code>total</code>, renvoie un <code>&lt;Text&gt;</code> avec « 🎉 Bravo ! ». Le style <code>stylesBravo.texte</code> est prêt.</p>
+<p>Coche toutes tes habitudes : le message apparaît. Décoches-en une : il disparaît.</p>
+<p><img src="img/feature-bravo.png" alt="Le résultat attendu : toutes les habitudes sont cochées, « Bravo ! » s'affiche." loading="lazy"></p>
+<details><summary>Indice</summary>
+<p>Complète les trous :</p>
+<pre><code>if (____ === ____) {
+  return &lt;Text style={stylesBravo.texte}&gt;🎉 Bravo !&lt;/Text&gt;;
+}</code></pre>
+</details>
+<h2 id="barre">🟡 La barre de progression</h2>
+<p>Une barre qui se remplit, comme dans un jeu vidéo. Le principe est simple : une boîte colorée <strong>dans</strong> une boîte grise. Plus tu coches d'habitudes, plus la boîte colorée est large.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>View</code> « une boîte »</strong> <code>View</code> contient d'autres composants. Une boîte vide s'écrit d'un coup, avec <code>/&gt;</code> à la fin.</p>
+<pre><code>&lt;View style={styles.grande}&gt;
+  &lt;View style={styles.petite} /&gt;
+&lt;/View&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Calculer</strong></p>
+<div class="tw"><table><thead><tr><th>Signe</th><th>Opération</th><th>Exemple</th></tr></thead><tbody><tr><td><code>+</code></td><td>plus</td><td><code>2 + 3</code> vaut 5</td></tr><tr><td><code>-</code></td><td>moins</td><td><code>7 - 4</code> vaut 3</td></tr><tr><td><code>*</code></td><td>fois</td><td><code>6 * 2</code> vaut 12</td></tr><tr><td><code>/</code></td><td>divisé par</td><td><code>3 / 4</code> vaut 0.75</td></tr></tbody></table></div>
+<p>Les parenthèses disent ce qu'il faut calculer en premier, comme en maths.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Un pourcentage</strong> La partie, divisée par le total, fois 100.</p>
+<pre><code>const pourcent = (bonnesReponses / questions) * 100;</code></pre>
+<div class="tw"><table><thead><tr><th>Bonnes réponses</th><th>Questions</th><th><code>pourcent</code></th></tr></thead><tbody><tr><td>0</td><td>20</td><td>0</td></tr><tr><td>5</td><td>20</td><td>25</td></tr><tr><td>20</td><td>20</td><td>100</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Ajouter une largeur à un style</strong> Deux styles à la fois se mettent dans une liste <code>[ ]</code>. Le <code>+</code> colle le nombre et le texte <code>&quot;%&quot;</code>.</p>
+<pre><code>&lt;View style={[styles.petite, { width: pourcent + &quot;%&quot; }]} /&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>+</code> colle aussi les textes</strong> Avec deux nombres, <code>+</code> additionne. Dès qu'il y a un texte, il colle.</p>
+<pre><code>25 + 10       // 35
+25 + &quot;%&quot;      // &quot;25%&quot;
+&quot;Salut &quot; + 2  // &quot;Salut 2&quot;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Arrondir</strong> <code>Math.round(33.333)</code> vaut <code>33</code>. Pratique si tu veux afficher le pourcentage à côté de la barre.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Changer l'allure de la barre</strong> Dans <code>stylesBarre</code>, <code>height</code> est l'épaisseur, <code>borderRadius</code> l'arrondi des coins, <code>backgroundColor</code> la couleur.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>Barre</code>.</p>
+<ol><li>Calcule <code>pourcent</code> avec <code>faites</code> et <code>total</code>.</li><li>Renvoie une <code>View</code> avec le style <code>stylesBarre.fond</code>. Dedans, une <code>View</code> avec le style <code>stylesBarre.plein</code> et la bonne largeur.</li></ol>
+<p><img src="img/feature-barre.png" alt="Le résultat attendu : la barre est remplie au quart, une habitude sur quatre est cochée." loading="lazy"></p>
+<details><summary>Indice 1</summary>
+<p>La première ligne est <code>const pourcent = (faites / total) * 100;</code>. Elle va au-dessus du <code>return</code>.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Complète les trous :</p>
+<pre><code>return (
+  &lt;View style={stylesBarre.____}&gt;
+    &lt;View style={[stylesBarre.____, { width: ____ + &quot;%&quot; }]} /&gt;
+  &lt;/View&gt;
+);</code></pre>
+</details>
+<h2 id="encouragement">🟡 Un message au hasard</h2>
+<p>Quand tu coches une habitude, l'app peut te féliciter, avec un message différent à chaque fois. Les messages sont dans la liste <code>MESSAGES</code>. Ta fonction <code>encouragement()</code> doit en choisir un au hasard.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Prendre un élément d'une liste : <code>liste[numero]</code></strong> Attention, on compte à partir de <strong>0</strong>.</p>
+<pre><code>const fruits = [&quot;pomme&quot;, &quot;kiwi&quot;, &quot;banane&quot;];
+fruits[0]       // &quot;pomme&quot;
+fruits[2]       // &quot;banane&quot;
+fruits[3]       // rien : il n'y a pas de numéro 3</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>length</code> « combien d'éléments »</strong></p>
+<pre><code>const fruits = [&quot;pomme&quot;, &quot;kiwi&quot;, &quot;banane&quot;];
+fruits.length   // 3</code></pre>
+<p>Le dernier numéro est toujours <code>length</code> moins 1, puisqu'on commence à 0.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Un nombre au hasard</strong> On le construit en trois temps. Voici un dé numéroté de 0 à 5 :</p>
+<div class="tw"><table><thead><tr><th>Le code</th><th>Ce qu'on obtient</th><th>Exemple</th></tr></thead><tbody><tr><td><code>Math.random()</code></td><td>un nombre à virgule entre 0 et 1</td><td>0.734</td></tr><tr><td><code>Math.random() * 6</code></td><td>entre 0 et 6</td><td>4.404</td></tr><tr><td><code>Math.floor(Math.random() * 6)</code></td><td>un nombre entier, de 0 à 5</td><td>4</td></tr></tbody></table></div>
+<pre><code>const de = Math.floor(Math.random() * 6);</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>Math.floor</code> « enlever ce qui est après la virgule »</strong> <code>Math.floor(4.9)</code> vaut <code>4</code>. Il n'arrondit pas au plus proche : il descend toujours.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Garder une valeur pour la ligne suivante</strong> Quand un calcul est long, on lui donne un nom avec <code>const</code>, puis on s'en sert en dessous. C'est plus facile à relire que tout sur une seule ligne.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ajouter des messages</strong> Ta liste peut être aussi longue que tu veux. Des guillemets autour de chaque texte, une virgule entre deux. Si tu utilises <code>length</code>, ton hasard s'adapte tout seul.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>encouragement()</code>. Elle tire un numéro au hasard, puis renvoie le message qui a ce numéro. Ajoute aussi tes propres messages à la liste.</p>
+<p>Lance les <strong>Tests</strong>, puis coche des habitudes dans le téléphone.</p>
+<p><img src="img/feature-encouragement.png" alt="Le résultat attendu : un message d'encouragement au-dessus des habitudes." loading="lazy"></p>
+<details><summary>Indice</summary>
+<p>Le dé de la boîte à outils a 6 faces. Le tien en a autant que de messages : <code>MESSAGES.length</code>. Puis renvoie <code>MESSAGES[numero]</code>.</p>
+</details>
+<h2 id="supprimer">🟡 Supprimer une habitude</h2>
+<p>Une habitude dont tu ne veux plus ? Sur un téléphone, on reste appuyé dessus pour la supprimer : c'est un <strong>appui long</strong>.</p>
+<p>L'appui long est déjà branché : l'app appelle ta fonction <code>supprimer(habitudes, id)</code>. <code>habitudes</code> est la liste entière, et <code>id</code> est le numéro de l'habitude à enlever. Chaque habitude a le sien : <code>habitude.id</code>.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>filter</code> « garder certains éléments »</strong> <code>filter</code> parcourt la liste et garde les éléments pour lesquels la réponse est vraie.</p>
+<pre><code>const joueurs = [{ nom: &quot;Neo&quot;, score: 12 }, { nom: &quot;Trinity&quot;, score: 30 }];
+const forts = joueurs.filter((j) =&gt; j.score &gt; 20);  // garde seulement Trinity</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>filter</code> au ralenti</strong> Avec la question <code>j.score &gt; 20</code> :</p>
+<div class="tw"><table><thead><tr><th>L'élément <code>j</code></th><th>La question</th><th>Gardé ?</th></tr></thead><tbody><tr><td>Neo, 12 points</td><td><code>12 &gt; 20</code> : faux</td><td>non</td></tr><tr><td>Trinity, 30 points</td><td><code>30 &gt; 20</code> : vrai</td><td>oui</td></tr></tbody></table></div>
+<p>Attention : on dit ce qu'on <strong>garde</strong>, pas ce qu'on enlève.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>La flèche <code>=&gt;</code> « une petite fonction »</strong> <code>(j) =&gt; j.score &gt; 20</code> se lit : « pour chaque élément, que j'appelle <code>j</code>, réponds à la question : son score dépasse-t-il 20 ? ». Le nom <code>j</code> est libre : <code>(joueur) =&gt; joueur.score &gt; 20</code> fait pareil.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>===</code> et <code>!==</code></strong> <code>a === b</code> : « a est égal à b ». <code>a !== b</code> : « a est différent de b ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Un <code>id</code> « un numéro unique »</strong> Deux habitudes peuvent avoir le même nom, mais jamais le même <code>id</code>. C'est comme un numéro de sécurité sociale : on est sûr de viser la bonne.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Demander une confirmation : <code>Alert</code></strong> Pour aller plus loin. Ajoute <code>Alert</code> dans la liste des noms importés de <code>react-native</code>, tout en haut de <code>App.js</code>.</p>
+<pre><code>Alert.alert(&quot;Attention&quot;, &quot;Tu es sûr ?&quot;, [
+  { text: &quot;Annuler&quot;, style: &quot;cancel&quot; },
+  { text: &quot;Oui&quot;, onPress: () =&gt; console.log(&quot;confirmé&quot;) },
+]);</code></pre>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>supprimer(habitudes, id)</code>, qui renvoie la liste <strong>sans</strong> l'habitude qui a ce numéro. Autrement dit : garde toutes celles dont l'<code>id</code> est différent.</p>
+<p>Lance les <strong>Tests</strong>. Quand ils sont verts, reste appuyé une seconde sur une habitude dans le téléphone : elle disparaît. Pour la faire revenir, clique sur <strong>↻ Relancer l'app</strong>.</p>
+<p><strong>Pour aller plus loin :</strong> demande une confirmation avant de supprimer, avec <code>Alert.alert</code> (à importer de <code>react-native</code>).</p>
+<details><summary>Indice</summary>
+<p>Une seule ligne suffit. Complète les trous :</p>
+<pre><code>return habitudes.filter((h) =&gt; h.id ____ ____);</code></pre>
+</details>
+<h2 id="ajouter">🟡 Ajouter une habitude</h2>
+<p>Pour l'instant, il faut modifier le code pour ajouter une habitude. Avec un formulaire, on le fera directement dans l'app.</p>
+<p>Le champ de texte et le bouton sont déjà écrits. Il manque le plus important : <strong>ce qui se passe quand on touche « Ajouter »</strong>. C'est le travail de la fonction <code>valider</code>.</p>
+<p>Trois choses à connaître :</p>
+<div class="tw"><table><thead><tr><th>Nom</th><th>Ce que c'est</th></tr></thead><tbody><tr><td><code>texte</code></td><td>ce qui est tapé dans le champ en ce moment</td></tr><tr><td><code>setTexte(&quot;...&quot;)</code></td><td>change ce qui est dans le champ</td></tr><tr><td><code>onAjouter(nom)</code></td><td>ajoute à la liste une habitude qui s'appelle <code>nom</code></td></tr></tbody></table></div>
+<p><code>texte</code> et <code>setTexte</code> vont ensemble : c'est l'<strong>état</strong> du formulaire, ce qu'il garde en mémoire. Il est créé par la ligne <code>useState(&quot;&quot;)</code>.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>L'état : <code>useState</code></strong> Une valeur que l'app garde en tête, et qui redessine l'écran quand elle change.</p>
+<pre><code>const [points, setPoints] = useState(0);</code></pre>
+<ul><li><code>points</code> : la valeur en ce moment.</li><li><code>setPoints(5)</code> : la remplace par 5.</li><li><code>useState(0)</code> : la valeur au départ.</li></ul>
+<p>On ne peut pas écrire <code>points = 5</code> : il faut passer par <code>setPoints</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>S'arrêter tout de suite : <code>return;</code></strong> <code>return;</code> tout seul arrête la fonction. Ce qui est en dessous n'est pas exécuté.</p>
+<pre><code>function envoyer() {
+  if (message === &quot;&quot;) {
+    return;
+  }
+  publier(message);
+  setMessage(&quot;&quot;);
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Un texte vide : <code>&quot;&quot;</code></strong> Deux guillemets collés, sans rien entre les deux, pas même un espace. <code>&quot; &quot;</code> avec un espace n'est <strong>pas</strong> vide.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>true</code> et <code>false</code>, sans guillemets</strong> Pour allumer ou éteindre quelque chose : <code>const SON = true;</code> ou <code>const SON = false;</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Nom de variable ou texte ?</strong> <code>publier(message)</code> envoie ce qu'il y a <strong>dans</strong> <code>message</code>. <code>publier(&quot;message&quot;)</code> envoie le mot « message ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>TextInput</code> « un champ de texte »</strong> Pour le défi. <code>value</code> est ce qui est affiché. <code>onChangeText</code> est appelée à chaque lettre. <code>placeholder</code> est le texte gris du champ vide.</p>
+<pre><code>&lt;TextInput value={pseudo} onChangeText={setPseudo} placeholder=&quot;Ton pseudo&quot; /&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>Pressable</code> « un bouton »</strong> Pour le défi. <code>onPress</code> reçoit le <strong>nom</strong> de la fonction, sans parenthèses : elle sera appelée au moment du toucher.</p>
+<pre><code>&lt;Pressable style={styles.bouton} onPress={envoyer}&gt;
+  &lt;Text&gt;Envoyer&lt;/Text&gt;
+&lt;/Pressable&gt;</code></pre>
+<p>Avec <code>onPress={envoyer()}</code>, la fonction partirait tout de suite, sans attendre.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Enlever les espaces au bord : <code>trim</code></strong> <code>&quot;  salut  &quot;.trim()</code> vaut <code>&quot;salut&quot;</code>. Et <code>&quot;   &quot;.trim()</code> vaut <code>&quot;&quot;</code> : pratique pour refuser un nom qui ne contient que des espaces.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong></p>
+<ol><li>Passe <code>FORMULAIRE</code> à <code>true</code>, en haut de ta zone : le formulaire apparaît sous la liste.</li><li>Complète <code>valider</code>, sous les trois notes : si <code>texte</code> est vide, arrête-toi ; sinon, ajoute l'habitude, puis vide le champ.</li></ol>
+<p>Tape un nom, touche <strong>Ajouter</strong> : l'habitude arrive dans la liste, avec l'emoji ⭐.</p>
+<p><img src="img/feature-ajouter.png" alt="Le résultat attendu : « Dessiner » est ajoutée avec ⭐, le champ est vide." loading="lazy"></p>
+<p>Relance l'app avec <strong>↻ Relancer l'app</strong> : ta nouvelle habitude a disparu. Pour que l'app s'en souvienne, fais la feature suivante.</p>
+<p><strong>🔴 Le défi :</strong> efface tout ce qui suit <code>return (</code> dans <code>FormulaireAjout</code>, et réécris le formulaire toi-même : une <code>View</code>, un <code>TextInput</code>, un <code>Pressable</code>. <strong>Remettre le code de départ</strong> te rend l'original si tu te perds.</p>
+<details><summary>Indice 1</summary>
+<p>C'est le même code que <code>envoyer</code> dans la boîte à outils. <code>message</code> devient <code>texte</code>, et <code>publier</code> devient <code>onAjouter</code>.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Complète les trous :</p>
+<pre><code>if (texte === ____) {
+  return;
+}
+onAjouter(____);
+setTexte(____);</code></pre>
+</details>
+<h2 id="sauvegarder">🟡 Ne rien oublier</h2>
+<p>Quand on ferme une app, elle oublie tout. Pour garder tes coches, il faut les écrire dans le <strong>stockage</strong> du téléphone, une petite <strong>base de données</strong>. Imagine une armoire avec des casiers, et un nom sur chaque casier.</p>
+<p>La partie technique est déjà écrite, dans notre <strong>librairie maison</strong> : des fonctions toutes prêtes. Les développeurs font pareil tous les jours, ils se servent de librairies écrites par d'autres.</p>
+<div class="tw"><table><thead><tr><th>Fonction</th><th>Ce qu'elle fait</th></tr></thead><tbody><tr><td><code>ranger(nom, valeur)</code></td><td>range la valeur dans le casier qui porte ce nom</td></tr><tr><td><code>relire(nom, sinon)</code></td><td>donne ce qu'il y a dans le casier ; s'il est vide, donne <code>sinon</code></td></tr></tbody></table></div>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Ranger et relire un score</strong> Le nom du casier est un texte, donc entre guillemets. La valeur n'en a pas.</p>
+<pre><code>ranger(&quot;meilleur-score&quot;, score);
+
+return relire(&quot;meilleur-score&quot;, 0);  // 0 si on n'a jamais joué</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Le même nom, à la lettre près</strong> Si tu ranges dans <code>&quot;meilleur-score&quot;</code> et que tu relis <code>&quot;meilleurs-scores&quot;</code>, tu ouvres un autre casier, et il est vide.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Mémoire ou stockage ?</strong></p>
+<div class="tw"><table><thead><tr><th></th><th>La mémoire (l'état)</th><th>Le stockage</th></tr></thead><tbody><tr><td>Vitesse</td><td>immédiat</td><td>un petit peu plus lent</td></tr><tr><td>Quand on ferme l'app</td><td>tout est perdu</td><td>tout est gardé</td></tr><tr><td>Exemple</td><td>ce que tu es en train de taper</td><td>tes habitudes cochées</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Bien tester</strong></p>
+<ol><li>Coche une habitude.</li><li>Clique sur <strong>↻ Relancer l'app</strong>, pas sur le bouton du navigateur.</li><li>Elle est encore cochée ? C'est gagné.</li><li>Clique sur <strong>🗑 Effacer les données de l'app</strong> : on revient au départ.</li></ol>
+</blockquote>
+<blockquote><p>🧰 <strong>Du texte et des objets : <code>JSON</code></strong> Pour le défi. Le stockage n'accepte que du texte. <code>JSON.stringify</code> transforme une valeur en texte, <code>JSON.parse</code> fait l'inverse.</p>
+<pre><code>JSON.stringify({ nom: &quot;Rex&quot;, age: 4 })   // '{&quot;nom&quot;:&quot;Rex&quot;,&quot;age&quot;:4}'
+JSON.parse('{&quot;nom&quot;:&quot;Rex&quot;,&quot;age&quot;:4}')      // { nom: &quot;Rex&quot;, age: 4 }</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>AsyncStorage</code></strong> Pour le défi. Le vrai stockage, celui que notre librairie maison utilise.</p>
+<div class="tw"><table><thead><tr><th>Le code</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><code>await AsyncStorage.setItem(&quot;ville&quot;, &quot;Nîmes&quot;)</code></td><td>range le texte</td></tr><tr><td><code>await AsyncStorage.getItem(&quot;ville&quot;)</code></td><td>le relit, ou donne <code>null</code> si le casier est vide</td></tr><tr><td><code>await AsyncStorage.removeItem(&quot;ville&quot;)</code></td><td>vide le casier</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong><code>async</code> et <code>await</code> « attendre la réponse »</strong> Pour le défi. Le stockage met un peu de temps à répondre. <code>await</code> attend avant de passer à la ligne suivante. Une fonction qui contient <code>await</code> commence par <code>async</code>.</p>
+<pre><code>async function lireVille() {
+  const ville = await AsyncStorage.getItem(&quot;ville&quot;);
+  return ville;
+}</code></pre>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> compléter les deux fonctions.</p>
+<ol><li><code>sauvegarder</code> range <code>habitudes</code> dans le casier <code>&quot;mes-habitudes&quot;</code>.</li><li><code>charger</code> renvoie ce qu'il y a dans le casier <code>&quot;mes-habitudes&quot;</code>. S'il est vide, elle donne <code>HABITUDES_DE_DEPART</code>. N'oublie pas <code>return</code>.</li></ol>
+<p>L'app les appelle toute seule : <code>charger</code> au démarrage, <code>sauvegarder</code> à chaque changement.</p>
+<p>Lance les <strong>Tests</strong>. Quand ils sont verts, coche une habitude, puis clique sur <strong>↻ Relancer l'app</strong> : elle est toujours cochée. Sur un vrai téléphone, c'est pareil quand on ferme l'app.</p>
+<p><strong>Attention :</strong> maintenant, l'app relit ce qu'elle a rangé. Si tu changes <code>MES_HABITUDES</code> et que rien ne bouge, clique sur <strong>🗑 Effacer les données de l'app</strong>, sous le téléphone.</p>
+<p><strong>🔴 Le défi :</strong> refais-le <strong>sans</strong> <code>ranger</code> ni <code>relire</code>, avec les vrais outils : <code>AsyncStorage.setItem</code>, <code>AsyncStorage.getItem</code>, <code>JSON.stringify</code>, <code>JSON.parse</code>, et <code>async</code> / <code>await</code> pour attendre la réponse. Ensuite, compare avec la librairie maison, dans <strong>🗂 Voir tout le projet</strong>.</p>
+<details><summary>Indice</summary>
+<p>Complète les trous :</p>
+<pre><code>function sauvegarder(habitudes) {
+  ranger(&quot;mes-habitudes&quot;, ____);
+}
+
+function charger() {
+  return relire(&quot;____&quot;, HABITUDES_DE_DEPART);
+}</code></pre>
+</details>
+<h2 id="position">🟡 Où es-tu ?</h2>
+<p>Le GPS donne ta position avec deux nombres : la <strong>latitude</strong> (nord-sud) et la <strong>longitude</strong> (est-ouest). L'app peut montrer où tu as coché une habitude : à la salle de sport, à la bibliothèque…</p>
+<p>Une fonction de notre librairie maison s'occupe du GPS : <code>lirePosition()</code> affiche la fenêtre « Autoriser », puis donne ta position, une fiche avec deux informations : <code>latitude</code> et <code>longitude</code>.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Renvoyer la réponse d'une autre fonction</strong> Il faut les parenthèses à la fin : sans elles, on donne la fonction elle-même, pas sa réponse.</p>
+<pre><code>function monScore() {
+  return calculerScore();
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Afficher deux valeurs d'une fiche</strong></p>
+<pre><code>&lt;Text&gt;{joueur.nom}, niveau {joueur.niveau}&lt;/Text&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Latitude et longitude</strong></p>
+<div class="tw"><table><thead><tr><th>Lieu</th><th>Latitude</th><th>Longitude</th></tr></thead><tbody><tr><td>Montpellier</td><td>43.61</td><td>3.88</td></tr><tr><td>Paris</td><td>48.86</td><td>2.35</td></tr><tr><td>New York</td><td>40.71</td><td>-74.01</td></tr><tr><td>Sydney</td><td>-33.87</td><td>151.21</td></tr></tbody></table></div>
+<p>Négatif, c'est au sud de l'équateur pour la latitude, et à l'ouest de Londres pour la longitude. Essaie ces nombres dans les cases 📍.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Moins de chiffres après la virgule : <code>toFixed</code></strong> <code>3.14159.toFixed(2)</code> donne <code>&quot;3.14&quot;</code>. Pour une position, 3 chiffres suffisent pour reconnaître un quartier.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>La permission</strong> La première fois, le téléphone demande : « Autoriser ? ». Si la personne refuse, l'app n'a pas la position, et elle doit marcher quand même. Une bonne app ne demande que ce dont elle a vraiment besoin.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>Location</code></strong> Pour le défi. C'est le module d'Expo qui parle au GPS.</p>
+<div class="tw"><table><thead><tr><th>Le code</th><th>Ce qu'il donne</th></tr></thead><tbody><tr><td><code>await Location.requestForegroundPermissionsAsync()</code></td><td>une fiche : son <code>status</code> vaut <code>&quot;granted&quot;</code> si c'est accepté</td></tr><tr><td><code>await Location.getCurrentPositionAsync({})</code></td><td>une fiche : dans <code>coords</code>, il y a <code>latitude</code> et <code>longitude</code></td></tr></tbody></table></div>
+<p><code>coords</code> est une fiche dans la fiche : on met deux points. Par exemple, <code>eleve.adresse.ville</code>.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> deux morceaux, une ligne chacun.</p>
+<ol><li><code>maPosition</code> renvoie la réponse de <code>lirePosition()</code>.</li><li><code>Lieu</code> affiche un <code>&lt;Text&gt;</code> avec 📍, la latitude, une virgule et la longitude. Le style <code>stylesLieu.texte</code> est prêt.</li></ol>
+<p>Coche une habitude : ta position apparaît sous la liste. Sur l'ordinateur, elle vient des deux cases 📍 sous le téléphone : change-les et coche à nouveau. Sur ton téléphone, c'est le vrai GPS.</p>
+<p><img src="img/etape9-position.png" alt="Le résultat attendu : « 📍 43.6119, 3.8772 » sous la liste." loading="lazy"></p>
+<p><strong>🔴 Le défi :</strong> refais-le <strong>sans</strong> <code>lirePosition</code>, avec <code>Location.requestForegroundPermissionsAsync()</code>, qui demande la permission, puis <code>Location.getCurrentPositionAsync({})</code>, qui lit le GPS. Il te faudra <code>async</code> et <code>await</code>. Ensuite, compare avec la librairie maison, dans <strong>🗂 Voir tout le projet</strong>.</p>
+<details><summary>Indice</summary>
+<p>Pour <code>Lieu</code>, complète les trous :</p>
+<pre><code>return &lt;Text style={stylesLieu.texte}&gt;📍 {position.____}, {position.____}&lt;/Text&gt;;</code></pre>
+</details>
+<h2 id="emoji">🔴 Choisis ton emoji</h2>
+<p><strong>À faire après « Ajouter une habitude » :</strong> il te faut son formulaire.</p>
+<p>Pour l'instant, chaque nouvelle habitude a l'emoji ⭐. Tu vas afficher une rangée d'emojis au-dessus du formulaire : on touche celui qu'on veut, puis on ajoute l'habitude.</p>
+<p>L'app garde l'emoji choisi dans son état et le donne à ton composant <code>ChoixEmoji</code>, avec deux props : <code>choisi</code>, l'emoji choisi en ce moment, et <code>onChoisir</code>, la fonction à appeler avec l'emoji touché. La liste <code>EMOJIS</code> est prête.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>map</code> « un composant par élément »</strong> <code>map</code> transforme chaque élément d'une liste. En JSX, on s'en sert pour afficher un composant par élément. Chacun a besoin d'une <code>key</code> différente.</p>
+<pre><code>const fruits = [&quot;🍎&quot;, &quot;🍌&quot;, &quot;🍇&quot;];
+
+&lt;View&gt;
+  {fruits.map((f) =&gt; (
+    &lt;Text key={f}&gt;{f}&lt;/Text&gt;
+  ))}
+&lt;/View&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>map</code> au ralenti</strong></p>
+<div class="tw"><table><thead><tr><th>Tour</th><th><code>f</code> vaut</th><th>Ce qui est fabriqué</th></tr></thead><tbody><tr><td>1</td><td>🍎</td><td><code>&lt;Text&gt;🍎&lt;/Text&gt;</code></td></tr><tr><td>2</td><td>🍌</td><td><code>&lt;Text&gt;🍌&lt;/Text&gt;</code></td></tr><tr><td>3</td><td>🍇</td><td><code>&lt;Text&gt;🍇&lt;/Text&gt;</code></td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong><code>key</code> « une étiquette pour React »</strong> Elle permet à React de reconnaître chaque élément quand la liste change. Elle ne s'affiche pas. Elle va sur le composant le plus à l'extérieur, celui qui suit la flèche.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Appeler une fonction avec une valeur, au toucher</strong> <code>onPress</code> attend une fonction. Pour lui donner une valeur précise, on écrit une petite fonction fléchée :</p>
+<pre><code>&lt;Pressable onPress={() =&gt; direBonjour(&quot;Léa&quot;)}&gt;
+  &lt;Text&gt;Dire bonjour&lt;/Text&gt;
+&lt;/Pressable&gt;</code></pre>
+<p>Sans <code>() =&gt;</code>, la fonction serait appelée pendant que l'écran se dessine, sans attendre le toucher.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ranger des choses en ligne : <code>flexDirection</code></strong> Par défaut, une <code>View</code> empile ses éléments de haut en bas. Avec <code>&quot;row&quot;</code>, ils vont de gauche à droite.</p>
+<pre><code>&lt;View style={{ flexDirection: &quot;row&quot; }}&gt;
+  &lt;Text&gt;gauche&lt;/Text&gt;
+  &lt;Text&gt;droite&lt;/Text&gt;
+&lt;/View&gt;</code></pre>
+<p>Pour bien les répartir, ajoute <code>justifyContent: &quot;space-between&quot;</code> (aux deux bouts) ou <code>&quot;space-around&quot;</code> (espacés).</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Un style différent selon le cas</strong> Pour aller plus loin. Le <code>? :</code> de l'étape 3 marche aussi pour un style.</p>
+<pre><code>&lt;Text style={connecte ? styles.vert : styles.gris}&gt;Léa&lt;/Text&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Les deux sortes d'accolades</strong> <code>style={{ padding: 6 }}</code> a deux paires : celle de dehors dit « voici du JavaScript », celle de dedans est l'objet.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>ChoixEmoji</code>. Sur une ligne, un <code>Pressable</code> par emoji de <code>EMOJIS</code>. Toucher un emoji appelle <code>onChoisir</code> avec cet emoji.</p>
+<p>Touche 💪, tape « Musculation » dans le formulaire, puis <strong>Ajouter</strong> : la nouvelle habitude a l'emoji 💪.</p>
+<p><img src="img/feature-emoji.png" alt="Le résultat attendu : la rangée d'emojis au-dessus du formulaire, 💪 est choisi, et « Musculation » a l'emoji 💪." loading="lazy"></p>
+<p><strong>Pour aller plus loin :</strong> donne un fond de couleur à l'emoji choisi, pour qu'on voie lequel est sélectionné. Ajoute aussi tes emojis à la liste.</p>
+<details><summary>Indice</summary>
+<p>Une <code>View</code> avec <code>flexDirection: &quot;row&quot;</code>, et dedans <code>EMOJIS.map(...)</code>. Pour chaque emoji <code>e</code>, un <code>Pressable</code> avec <code>key={e}</code>, qui contient un <code>Text</code>.</p>
+</details>
+<h2 id="serie">🔴 La série 🔥</h2>
+<p>Les apps qui donnent envie de revenir affichent une <strong>série</strong> : le nombre de jours d'affilée où tu as tenu ton habitude. Snapchat a ses flammes, Duolingo aussi. À ton tour.</p>
+<p>L'app affiche <code>🔥</code> et le nombre à côté de chaque habitude dont la série dépasse 0. Elle appelle ta fonction <code>serie(jours, jour)</code>, avec la liste des jours de l'habitude et la date d'aujourd'hui.</p>
+<p>Une règle : si l'habitude n'est <strong>pas encore faite aujourd'hui</strong>, la série n'est pas perdue, on compte à partir d'<strong>hier</strong>. La journée n'est pas finie !</p>
+<p>Exemple, si on est le 12 décembre :</p>
+<div class="tw"><table><thead><tr><th>Jours faits</th><th>Série</th></tr></thead><tbody><tr><td>10, 11 et 12 décembre</td><td>3</td></tr><tr><td>10 et 11 décembre (pas encore le 12)</td><td>2</td></tr><tr><td>10 et 12 décembre</td><td>1</td></tr><tr><td>aucun</td><td>0</td></tr></tbody></table></div>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>includes</code> « est-ce que la liste contient… »</strong> <code>[&quot;a&quot;, &quot;b&quot;].includes(&quot;b&quot;)</code> vaut <code>true</code> ; <code>[&quot;a&quot;, &quot;b&quot;].includes(&quot;z&quot;)</code> vaut <code>false</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>jourAvant(jour)</code></strong> Déjà écrite dans <code>App.js</code> : <code>jourAvant(&quot;2026-12-01&quot;)</code> vaut <code>&quot;2026-11-30&quot;</code>. Elle gère les fins de mois et d'année.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>let</code> : une variable qui change</strong> Une variable déclarée avec <code>let</code> peut recevoir une nouvelle valeur ; avec <code>const</code>, non.</p>
+<pre><code>let vies = 3;
+vies = vies - 1;   // vies vaut maintenant 2</code></pre>
+<p>La deuxième ligne se lit de droite à gauche : « prends <code>vies</code>, enlève 1, et range le résultat dans <code>vies</code> ». Pas de <code>let</code> la deuxième fois.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>La boucle <code>while</code> « tant que »</strong> Répète un bloc tant que la condition est vraie.</p>
+<pre><code>let n = 1;
+while (n &lt; 100) {
+  n = n * 2;
+}
+// n vaut 128</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Suivre une boucle sur papier</strong> Dessine un tableau, une ligne par tour. Voici le début de la boucle du dessus :</p>
+<div class="tw"><table><thead><tr><th>Tour</th><th><code>n</code> au début</th><th><code>n &lt; 100</code> ?</th><th><code>n</code> à la fin</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>oui</td><td>2</td></tr><tr><td>2</td><td>2</td><td>oui</td><td>4</td></tr><tr><td>3</td><td>4</td><td>oui</td><td>8</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td>8</td><td>128</td><td>non : on sort</td><td>128</td></tr></tbody></table></div>
+<p>Fais pareil avec ta série et les jours 10, 11 et 12 : tu verras tout de suite ce qui ne va pas.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Boucle infinie</strong> Si rien ne change à l'intérieur de la boucle, la condition reste vraie pour toujours. L'éditeur l'arrête et te donne la ligne. Vérifie qu'à chaque tour, quelque chose avance.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Un compteur</strong> Le trio classique : partir de zéro <strong>avant</strong> la boucle, ajouter 1 <strong>dans</strong> la boucle, renvoyer le résultat <strong>après</strong>.</p>
+<pre><code>let marches = 0;              // avant : on part de zéro
+while (marches &lt; 3) {
+  marches = marches + 1;      // dans : on ajoute 1 à chaque tour
+}
+return marches;               // après : la réponse, ici 3</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Choisir la valeur de départ</strong> Avec <code>question ? oui : non</code>, dans une variable :</p>
+<pre><code>let prix = etudiant ? 5 : 10;</code></pre>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>serie(jours, jour)</code>, qui renvoie le nombre de jours d'affilée présents dans <code>jours</code>, en remontant depuis <code>jour</code>, ou depuis la veille si <code>jour</code> n'y est pas.</p>
+<p>Lance les <strong>Tests</strong>. Quand ils sont verts, la première habitude de ta liste affiche 🔥 2 : pour l'exemple, l'app fait comme si tu l'avais faite hier et avant-hier. Coche-la : 🔥 3.</p>
+<p><img src="img/etape6-serie.png" alt="Le résultat attendu : « Boire de l'eau » est cochée et affiche 🔥 3." loading="lazy"></p>
+<details><summary>Indice 1</summary>
+<p>Choisis d'abord le jour de départ : <code>jour</code> s'il est dans la liste, sinon la veille. Puis compte en reculant d'un jour à chaque tour.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Une boucle <code>while</code> qui continue tant que la liste contient le jour regardé. À chaque tour : le compteur augmente de 1, et le jour regardé recule avec <code>jourAvant</code>.</p>
+</details>
+<h2 id="semaine">🔴 La semaine en 7 cases</h2>
+<p>Sous chaque habitude, tu vas afficher les 7 derniers jours, comme un petit calendrier : <code>○ ○ ● ● ○ ● ●</code>. Un rond plein ● pour un jour où l'habitude a été faite, un rond vide ○ sinon. La dernière case, à droite, c'est aujourd'hui.</p>
+<p>Deux morceaux à écrire :</p>
+<ul><li>la fonction <code>semaine(jours, jour)</code>, qui renvoie une liste de <strong>7</strong> valeurs <code>true</code> ou <code>false</code>, du jour le plus ancien (6 jours avant <code>jour</code>) jusqu'à <code>jour</code> ;</li><li>le composant <code>LigneSemaine</code>, que l'app affiche déjà sous chaque carte. Il reçoit <code>jours</code>, la liste des jours de l'habitude, et affiche les 7 ronds.</li></ul>
+<p>Exemple, si on est le 12 décembre et que l'habitude a été faite le 9 et le 11 :</p>
+<div class="tw"><table><thead><tr><th>6 déc.</th><th>7 déc.</th><th>8 déc.</th><th>9 déc.</th><th>10 déc.</th><th>11 déc.</th><th>12 déc.</th></tr></thead><tbody><tr><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>false</code></td></tr></tbody></table></div>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>includes</code> « est-ce que la liste contient… »</strong> <code>[&quot;a&quot;, &quot;b&quot;].includes(&quot;b&quot;)</code> vaut <code>true</code> ; <code>[&quot;a&quot;, &quot;b&quot;].includes(&quot;z&quot;)</code> vaut <code>false</code>. La réponse est déjà vrai ou faux : on peut la ranger telle quelle dans une liste.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>La boucle <code>for</code> « répéter N fois »</strong></p>
+<pre><code>for (let i = 0; i &lt; 3; i++) {
+  console.log(&quot;tour&quot;, i);  // tour 0, tour 1, tour 2
+}</code></pre>
+<div class="tw"><table><thead><tr><th>Morceau</th><th>Ce qu'il dit</th></tr></thead><tbody><tr><td><code>let i = 0</code></td><td>on commence à compter à 0</td></tr><tr><td><code>i &lt; 3</code></td><td>on continue tant que <code>i</code> est plus petit que 3</td></tr><tr><td><code>i++</code></td><td>après chaque tour, on ajoute 1 à <code>i</code></td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Partir d'une liste vide : <code>[]</code></strong> <code>[]</code> est une liste qui ne contient rien encore. On la crée <strong>avant</strong> la boucle, on la remplit <strong>dans</strong> la boucle, on la renvoie <strong>après</strong>.</p>
+<pre><code>const notes = [];         // vide au départ
+notes.push(12);           // notes vaut [12]
+notes.push(15);           // notes vaut [12, 15]
+return notes;</code></pre>
+<p><code>const</code> suffit ici : on ajoute des éléments à la même liste, on ne la remplace pas.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ajouter au début d'une liste : <code>unshift</code></strong> <code>push</code> ajoute à la fin ; <code>unshift</code> ajoute au début.</p>
+<pre><code>const file = [&quot;b&quot;];
+file.unshift(&quot;a&quot;);  // file vaut [&quot;a&quot;, &quot;b&quot;]
+file.push(&quot;c&quot;);     // file vaut [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>let</code> : une variable qui avance</strong></p>
+<pre><code>let etage = 5;
+etage = etage - 1;   // etage vaut 4</code></pre>
+<p>Avec <code>const</code>, ce serait interdit.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>jourAvant(jour)</code> et <code>aujourdhui()</code></strong> Déjà écrites dans <code>App.js</code> : <code>jourAvant(&quot;2026-12-01&quot;)</code> vaut <code>&quot;2026-11-30&quot;</code>, et <code>aujourdhui()</code> donne la date du jour.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Afficher une liste avec <code>map</code></strong> Un composant par élément, chacun avec une <code>key</code> différente. <code>i</code> est la position de l'élément.</p>
+<pre><code>const fruits = [&quot;🍎&quot;, &quot;🍌&quot;];
+&lt;View&gt;
+  {fruits.map((f, i) =&gt; (
+    &lt;Text key={i}&gt;{f}&lt;/Text&gt;
+  ))}
+&lt;/View&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Pourquoi <code>key={i}</code> ici ?</strong> Dans une liste de vrai et de faux, il y a plein de valeurs pareilles. Leur position, elle, est toujours différente.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>En ligne, et espacés</strong> <code>flexDirection: &quot;row&quot;</code> range de gauche à droite. <code>marginRight: 6</code> ajoute un peu d'espace à droite de chaque élément. <code>fontSize</code> change la taille.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Les ronds</strong> Copie-les d'ici : <code>●</code> et <code>○</code>.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong></p>
+<ol><li>Écris <code>semaine(jours, jour)</code>. Elle part de <code>jour</code> et recule d'un jour à chaque tour, 7 fois. Lance les <strong>Tests</strong> : l'un d'eux passe d'un mois à l'autre.</li><li>Écris <code>LigneSemaine({ jours })</code>. Sur une ligne, un <code>Text</code> par case : ● si la case vaut <code>true</code>, ○ sinon. Utilise <code>semaine(jours, aujourdhui())</code>.</li></ol>
+<p>Pour l'exemple, la première habitude de ta liste a été faite hier et avant-hier : ses cases 5 et 6 sont pleines. Coche-la : la dernière se remplit.</p>
+<p><img src="img/feature-semaine.png" alt="Le résultat attendu : 7 ronds sous chaque habitude. « Lire 10 pages », cochée aujourd'hui, a sa dernière case pleine." loading="lazy"></p>
+<p><strong>Pour aller plus loin :</strong> colore les ronds pleins avec <code>MON_THEME.accent</code>, ou affiche l'initiale du jour au-dessus de chaque case.</p>
+<details><summary>Indice 1</summary>
+<p>Dans <code>semaine</code> : une liste vide, une variable <code>j</code> qui part de <code>jour</code>, et une boucle <code>for</code> de 7 tours. À chaque tour, ajoute au début de la liste <code>jours.includes(j)</code>, puis recule <code>j</code> avec <code>jourAvant</code>.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p><code>LigneSemaine</code> renvoie une <code>View</code> en ligne (<code>flexDirection: &quot;row&quot;</code>). Dedans, <code>semaine(jours, aujourdhui()).map(...)</code> donne un <code>Text</code> par case, avec <code>key={i}</code>.</p>
+</details>
+<h2 id="photo">🔴 La photo preuve</h2>
+<p>Commence par passer <code>PHOTO</code> à <code>true</code>, tout en haut de ta zone : un bouton 📷 apparaît à côté de chaque habitude. Quand on le touche, l'app affiche ton composant <code>EcranPhoto</code>. Pour l'instant, il dit seulement « Ici, bientôt : la caméra ». Tu vas en faire un vrai appareil photo : la photo prise apparaît ensuite à côté de l'habitude, comme preuve.</p>
+<p><code>EcranPhoto</code> reçoit deux props : <code>onPhoto(uri)</code>, à appeler avec l'adresse de la photo, et <code>onFermer()</code>, pour revenir à la liste. Deux lignes sont déjà écrites :</p>
+<ul><li><code>useCameraPermissions()</code> donne <code>permission</code> (l'état de la permission) et <code>demanderPermission</code> (la fonction qui la demande) ;</li><li><code>camera</code> est une <strong>référence</strong> : une fois donnée à la caméra avec <code>ref={camera}</code>, <code>camera.current</code> permet de lui parler.</li></ul>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong><code>async</code> et <code>await</code></strong> Certaines fonctions prennent du temps : elles sont <strong>asynchrones</strong>. <code>await</code> attend leur réponse avant de passer à la ligne suivante. Une fonction qui utilise <code>await</code> s'écrit <code>async function</code>.</p>
+<pre><code>async function lireMeteo() {
+  const reponse = await demanderMeteo();
+  return reponse.temperature;
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>La permission de la caméra</strong></p>
+<div class="tw"><table><thead><tr><th><code>permission</code></th><th>Ce que ça veut dire</th></tr></thead><tbody><tr><td><code>null</code></td><td>le téléphone n'a pas encore répondu</td></tr><tr><td><code>permission.granted</code> vaut <code>false</code></td><td>l'app n'a pas le droit</td></tr><tr><td><code>permission.granted</code> vaut <code>true</code></td><td>l'app a le droit</td></tr></tbody></table></div>
+<p>Appeler <code>demanderPermission()</code> affiche la fenêtre « Autoriser ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Le contraire : <code>!</code></strong> <code>!connecte</code> veut dire « pas connecté ». Devant une valeur <code>null</code>, <code>!</code> répond vrai aussi : <code>!null</code> vaut <code>true</code>.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Plusieurs écrans selon la situation</strong> Un composant peut renvoyer des choses différentes, avec des <code>if</code> et <code>return</code> avant le <code>return</code> final.</p>
+<pre><code>function Profil({ connecte }) {
+  if (!connecte) {
+    return &lt;Text&gt;Connecte-toi d'abord&lt;/Text&gt;;
+  }
+  return &lt;Text&gt;Bienvenue !&lt;/Text&gt;;
+}</code></pre>
+<p>Fais <strong>un cas à la fois</strong>, et regarde le téléphone à chaque fois.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>CameraView</code></strong> Affiche ce que voit la caméra. Comme une <code>View</code>, il prend un <code>style</code> ; <code>facing=&quot;back&quot;</code> choisit la caméra de dos (<code>&quot;front&quot;</code> pour un selfie).</p>
+<pre><code>&lt;CameraView style={{ flex: 1 }} facing=&quot;front&quot; ref={maCamera} /&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>flex: 1</code> « prends toute la place »</strong> Sans taille, la caméra mesure zéro et on ne voit rien. <code>flex: 1</code> lui donne toute la place libre de la boîte.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>ref</code> « une télécommande »</strong> <code>useRef(null)</code> crée une télécommande vide. <code>ref={maCamera}</code> l'associe à la caméra. Ensuite, <code>maCamera.current</code> est la caméra elle-même, et on peut lui donner des ordres.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>takePictureAsync</code></strong> Prend une photo. C'est une fonction asynchrone : on attend son résultat avec <code>await</code>. Elle renvoie un objet dont <code>uri</code> est l'adresse de l'image.</p>
+<pre><code>async function photographier() {
+  const photo = await maCamera.current.takePictureAsync();
+  console.log(photo.uri);
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Une fonction dans un composant</strong> Elle s'écrit au début du composant, avant les <code>return</code>. Un bouton l'appelle avec <code>onPress={sonNom}</code>, sans parenthèses.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Ça ne marche pas ?</strong></p>
+<div class="tw"><table><thead><tr><th>Ce que tu vois</th><th>Ce qu'il faut vérifier</th></tr></thead><tbody><tr><td>pas de bouton 📷</td><td><code>PHOTO</code> est encore à <code>false</code></td></tr><tr><td>écran noir</td><td>la caméra n'a pas de style, ou l'autorisation a été refusée</td></tr><tr><td>« impossible de lire .takePictureAsync »</td><td><code>ref</code> n'est pas donné à la caméra</td></tr><tr><td>la photo n'apparaît pas</td><td>il manque <code>await</code>, ou <code>.uri</code></td></tr></tbody></table></div>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> écrire <code>EcranPhoto</code>, qui a trois cas.</p>
+<ol><li><code>permission</code> vaut <code>null</code> : renvoie un écran vide (une <code>View</code> avec le style <code>stylesPhoto.ecran</code>).</li><li>La permission n'est pas accordée : un texte qui explique pourquoi l'app a besoin de la caméra, un bouton <strong>Autoriser la caméra</strong> et un bouton <strong>Retour</strong>.</li><li>La permission est accordée : la caméra en grand (style <code>stylesPhoto.camera</code>), un bouton <strong>📸 Prendre la photo</strong> qui prend la photo et la donne à <code>onPhoto</code>, et un bouton <strong>Retour</strong>.</li></ol>
+<p>Les styles <code>stylesPhoto</code> sont prêts. Dans le téléphone, touche 📷 : le navigateur demande ta webcam, accepte. Pas de webcam ? Une caméra simulée prend le relais.</p>
+<p><img src="img/etape7-camera.png" alt="Le résultat attendu, cas 3 : la caméra en plein écran et le bouton « Prendre la photo ». Ici, la caméra de test du navigateur." loading="lazy"></p>
+<p><img src="img/etape7-photo.png" alt="Après la photo : elle apparaît en miniature à côté de « Boire de l'eau »." loading="lazy"></p>
+<details><summary>Indice 1</summary>
+<p>Deux <code>if</code> en haut du composant : l'un pour <code>!permission</code>, l'autre pour <code>!permission.granted</code>. Chacun renvoie son écran.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Le bouton « Prendre la photo » appelle une fonction <code>async</code> écrite dans le composant. Elle attend <code>takePictureAsync()</code> sur <code>camera.current</code>, puis appelle <code>onPhoto</code> avec l'<code>uri</code> de la photo.</p>
+</details>
+<h2 id="secouer">🔴 Secoue ton téléphone</h2>
+<p>L'<strong>accéléromètre</strong> mesure les forces que subit le téléphone, sur trois axes : <code>x</code> (gauche-droite), <code>y</code> (haut-bas) et <code>z</code> (avant-arrière). L'unité est le <strong>g</strong>, la force de la pesanteur. Posé sur une table, le téléphone ne mesure que la pesanteur : <code>{ x: 0, y: 0, z: 1 }</code>. Quand on le secoue, les nombres s'envolent.</p>
+<p>La <strong>force</strong> totale se calcule comme une longueur dans l'espace, avec Pythagore : la racine carrée de x² + y² + z². Au-dessus de 1,8, c'est une secousse.</p>
+<p>Quand on secoue le téléphone, l'app tire au hasard une habitude pas encore faite et l'affiche : 🎲 Défi ! Elle utilise ton crochet <code>useSecousse(action)</code>. Un <strong>crochet</strong> (en anglais, <em>hook</em>) est une fonction dont le nom commence par <code>use</code>, comme <code>useState</code>.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Les trois axes</strong></p>
+<div class="tw"><table><thead><tr><th>Axe</th><th>Le mouvement</th></tr></thead><tbody><tr><td><code>mesure.x</code></td><td>gauche et droite</td></tr><tr><td><code>mesure.y</code></td><td>haut et bas</td></tr><tr><td><code>mesure.z</code></td><td>vers toi et loin de toi</td></tr></tbody></table></div>
+<p>Chaque nombre peut être négatif : c'est le sens du mouvement.</p>
+</blockquote>
+<blockquote><p>🧰 <strong><code>Math.sqrt</code> « racine carrée »</strong> <code>Math.sqrt(25)</code> vaut <code>5</code>. Un carré : <code>x * x</code>. Le carré d'un nombre négatif est positif, donc le sens du mouvement n'a plus d'importance.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Pythagore en code</strong> Dans un triangle rectangle de côtés 3 et 4, le grand côté mesure 5. En code, avec deux côtés :</p>
+<pre><code>const longueur = Math.sqrt(a * a + b * b);</code></pre>
+<p>Dans l'espace, c'est pareil, avec un troisième carré.</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Renvoyer une comparaison</strong> Pas besoin de <code>if</code> : une comparaison vaut déjà vrai ou faux.</p>
+<pre><code>function estMajeur(age) {
+  return age &gt;= 18;
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>Accelerometer</code></strong></p>
+<div class="tw"><table><thead><tr><th>Le code</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><code>Accelerometer.setUpdateInterval(100)</code></td><td>demande une mesure toutes les 100 millisecondes</td></tr><tr><td><code>Accelerometer.addListener(fonction)</code></td><td>appelle ta fonction à chaque mesure, et renvoie un <strong>abonnement</strong></td></tr><tr><td><code>abonnement.remove()</code></td><td>arrête l'écoute</td></tr></tbody></table></div>
+<pre><code>const abonnement = Accelerometer.addListener((mesure) =&gt; {
+  console.log(&quot;x vaut&quot;, mesure.x);
+});
+// plus tard :
+abonnement.remove();</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong><code>useEffect</code> « au démarrage »</strong> Le code dans <code>useEffect(() =&gt; { ... }, [])</code> s'exécute une fois, quand le composant apparaît. La fonction qu'il renvoie s'exécute quand le composant disparaît : c'est là qu'on arrête d'écouter un capteur, sinon le téléphone continue à mesurer pour rien et vide la batterie.</p>
+<pre><code>useEffect(() =&gt; {
+  const minuteur = setInterval(() =&gt; console.log(&quot;tic&quot;), 1000);
+  return () =&gt; clearInterval(minuteur);
+}, []);</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Une fonction donnée à une autre</strong> <code>action</code> est une fonction qu'on te donne. <code>action</code> tout court, c'est la fonction. <code>action()</code> avec les parenthèses, c'est « fais-le maintenant ».</p>
+</blockquote>
+<blockquote><p>🧰 <strong>Voir les mesures</strong> Ajoute <code>console.log(mesure.x)</code> dans ta fonction et ouvre l'onglet <strong>Console</strong>. Clique sur <strong>📳 Secouer</strong> : les nombres s'affolent. Enlève la ligne après, elle écrit dix fois par seconde.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> deux fonctions.</p>
+<ul><li><code>estUneSecousse(mesure)</code> renvoie <code>true</code> si la force de la mesure dépasse 1,8, sinon <code>false</code>. Lance les <strong>Tests</strong>.</li><li>Dans le <code>useEffect</code> de <code>useSecousse(action)</code> : règle l'accéléromètre sur une mesure toutes les 100 millisecondes, écoute-le, et appelle <code>action()</code> quand une mesure est une secousse. Arrête l'écoute quand le composant disparaît.</li></ul>
+<p>Pour essayer sur l'ordinateur, clique sur <strong>📳 Secouer</strong>, sous le téléphone : un défi 🎲 apparaît en haut de la liste. Recopie ensuite ton <code>App.js</code> dans Snack (étape 6) et secoue ton vrai téléphone.</p>
+<p><img src="img/etape8-defi.png" alt="Le résultat attendu : un défi « 🎲 Défi : Marcher 20 minutes » en haut de la liste." loading="lazy"></p>
+<details><summary>Indice 1</summary>
+<p><code>estUneSecousse</code> : calcule la force avec <code>Math.sqrt</code> et les trois carrés, puis renvoie la comparaison <code>force &gt; 1.8</code>.</p>
+</details>
+<details><summary>Indice 2</summary>
+<p>Dans <code>useSecousse</code>, garde dans une <code>const</code> ce que renvoie <code>addListener</code>. Dans la fonction donnée à <code>addListener</code>, un <code>if</code> avec <code>estUneSecousse(mesure)</code>. À la fin du <code>useEffect</code>, renvoie une fonction qui appelle <code>.remove()</code> sur cet abonnement.</p>
+</details>
+<h2 id="a-toi">⭐ Ton idée à toi</h2>
+<p>Tu as une idée qui n'est pas dans le menu ? C'est le moment.</p>
+<details class="toolbox"><summary>🧰 Boîte à outils</summary>
+<blockquote><p>🧰 <strong>Avant de coder</strong></p>
+<ol><li>Écris ton idée en <strong>une phrase</strong> : « Quand je touche..., je veux que... ».</li><li>Trouve le <strong>plus petit morceau</strong> qui marche tout seul. Fais seulement celui-là.</li><li>Regarde le téléphone. Ça marche ? Passe au morceau suivant.</li></ol>
+</blockquote>
+<blockquote><p>🧰 <strong>Où écrire dans <code>App.js</code> ?</strong> Crée ton composant juste au-dessus de <code>export default function App()</code>. Pour l'afficher, ajoute sa balise dans le <code>return</code> de <code>App</code>, par exemple sous <code>&lt;Entete /&gt;</code>.</p>
+<pre><code>function MonMessage() {
+  return &lt;Text&gt;Coucou&lt;/Text&gt;;
+}
+
+&lt;MonMessage /&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Un bouton qui change quelque chose</strong> Le modèle à connaître : un état, un bouton, un affichage.</p>
+<pre><code>function Lampe() {
+  const [allumee, setAllumee] = useState(false);
+  return (
+    &lt;Pressable onPress={() =&gt; setAllumee(!allumee)}&gt;
+      &lt;Text&gt;{allumee ? &quot;💡&quot; : &quot;🌑&quot;}&lt;/Text&gt;
+    &lt;/Pressable&gt;
+  );
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Un bouton qui compte</strong></p>
+<pre><code>function Clics() {
+  const [n, setN] = useState(0);
+  return (
+    &lt;Pressable onPress={() =&gt; setN(n + 1)}&gt;
+      &lt;Text&gt;Touché {n} fois&lt;/Text&gt;
+    &lt;/Pressable&gt;
+  );
+}</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Afficher seulement si : <code>&amp;&amp;</code></strong> Ce qui suit <code>&amp;&amp;</code> s'affiche seulement si la condition est vraie.</p>
+<pre><code>&lt;View&gt;
+  {score &gt; 10 &amp;&amp; &lt;Text&gt;Nouveau record !&lt;/Text&gt;}
+&lt;/View&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Compter dans une liste</strong> <code>filter</code> garde ce qui t'intéresse, <code>length</code> compte.</p>
+<pre><code>const grands = joueurs.filter((j) =&gt; j.taille &gt; 180).length;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Une image depuis internet</strong> Il faut toujours lui donner une taille, sinon elle est invisible. <code>Image</code> est déjà importé.</p>
+<pre><code>&lt;Image source={{ uri: &quot;https://exemple.fr/chat.jpg&quot; }} style={{ width: 120, height: 120 }} /&gt;</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Une fenêtre de message : <code>Alert</code></strong> Ajoute <code>Alert</code> aux noms importés de <code>react-native</code>, en haut du fichier.</p>
+<pre><code>Alert.alert(&quot;Bravo&quot;, &quot;Tu as tout fini !&quot;);</code></pre>
+</blockquote>
+<blockquote><p>🧰 <strong>Les composants de React Native</strong></p>
+<div class="tw"><table><thead><tr><th>Composant</th><th>À quoi il sert</th></tr></thead><tbody><tr><td><code>View</code></td><td>une boîte</td></tr><tr><td><code>Text</code></td><td>du texte</td></tr><tr><td><code>Pressable</code></td><td>quelque chose qu'on peut toucher</td></tr><tr><td><code>TextInput</code></td><td>un champ de texte</td></tr><tr><td><code>Image</code></td><td>une image</td></tr><tr><td><code>ScrollView</code></td><td>une zone qui défile</td></tr><tr><td><code>Switch</code></td><td>un interrupteur (à ajouter en haut, dans l'import)</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Les styles pour mettre en page</strong></p>
+<div class="tw"><table><thead><tr><th>Style</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><code>padding: 10</code></td><td>de l'espace à l'intérieur de la boîte</td></tr><tr><td><code>margin: 10</code></td><td>de l'espace autour de la boîte</td></tr><tr><td><code>borderRadius: 12</code></td><td>des coins ronds</td></tr><tr><td><code>borderWidth: 2</code> et <code>borderColor: &quot;red&quot;</code></td><td>une bordure</td></tr><tr><td><code>flexDirection: &quot;row&quot;</code></td><td>les éléments en ligne</td></tr><tr><td><code>alignItems: &quot;center&quot;</code></td><td>centrés dans l'autre sens</td></tr><tr><td><code>justifyContent: &quot;center&quot;</code></td><td>centrés dans le sens de la boîte</td></tr><tr><td><code>width: 100</code> et <code>height: 50</code></td><td>la taille</td></tr><tr><td><code>opacity: 0.5</code></td><td>à moitié transparent</td></tr></tbody></table></div>
+</blockquote>
+<blockquote><p>🧰 <strong>Tout casser sans risque</strong> Avant une grosse modification, copie ton code dans un fichier texte, ou clique sur <strong>⬇ Emporter</strong> pour en garder une copie.</p>
+</blockquote>
+</details>
+<h3>Mise en application</h3>
+<p><strong>Ton objectif :</strong> ajouter une idée à toi, et la montrer à un encadrant. Clique sur <strong>🗂 Voir tout le projet</strong> : tout <code>App.js</code> est à toi. Quelques pistes :</p>
+<ul><li>Un bouton « Tout décocher », pour recommencer la journée.</li><li>Un bouton qui passe du thème clair au thème sombre.</li><li>Un écran de statistiques : le nombre total de coches, la meilleure série.</li><li>Un message différent le matin et le soir.</li><li>Change le nom de l'app dans <code>app.json</code>.</li></ul>
+</section>
+</main></div>
+<script>
+// Ouvert depuis l'éditeur sur une étape : on ouvre aussi sa boîte à outils.
+(function(){var h=decodeURIComponent(location.hash.slice(1));var t=h&&document.getElementById(h);if(!t)return;
+var n=t.nextElementSibling;while(n&&!/^H[12]$/.test(n.tagName)){if(n.matches&&n.matches("details.toolbox"))n.open=true;n=n.nextElementSibling;}t.scrollIntoView();})();
+</script></body></html>

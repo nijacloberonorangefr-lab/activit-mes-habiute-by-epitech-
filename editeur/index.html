@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes Habitudes · atelier application mobile</title>
+<link rel="stylesheet" href="css/ide.css">
+</head>
+<body class="mode-exercice">
+<header class="bar">
+  <div class="brand"><span class="logo" aria-hidden="true">📱</span><span>Mes Habitudes</span></div>
+  <div class="nav-wrap">
+    <nav class="steps" id="steps" aria-label="Étapes"></nav>
+    <div class="feature-menu" id="featureMenu" hidden></div>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="btnMode" type="button">🗂 Voir tout le projet</button>
+    <button class="btn run" id="btnRun" type="button" title="Relancer l'app (Ctrl+S)">↻ Relancer l'app</button>
+    <button class="btn ghost" id="btnPhone" type="button">📲 Sur mon téléphone</button>
+    <button class="btn ghost" id="btnSujet" type="button" title="Les consignes, les indices et la boîte à outils de ton étape" hidden>📖 L'énoncé</button>
+    <button class="btn ghost" id="btnZip" type="button" title="Emporter l'éditeur et ton projet chez toi">⬇ Emporter</button>
+  </div>
+</header>
+
+<div class="objective" id="objective"></div>
+
+<div class="ide">
+  <section class="code">
+    <div class="tabs">
+      <div class="files" id="fileList" role="tablist" aria-label="Fichiers du projet"></div>
+      <span class="zone-info" id="editorTab"></span>
+      <button class="link" id="btnResetZone" type="button" hidden>Remettre le code de départ</button>
+      <button class="link" id="btnRestore" type="button" hidden>Remettre ce fichier d'origine</button>
+    </div>
+    <div class="status" id="status" hidden></div>
+    <div id="editor" class="editor"></div>
+    <section class="panel">
+      <div class="panel-tabs" role="tablist">
+        <button type="button" role="tab" data-panel="checks" class="on">Ce que tu dois voir</button>
+        <button type="button" role="tab" data-panel="tests" id="tabTests">Tests</button>
+        <button type="button" role="tab" data-panel="console">Console <span id="consoleCount" class="count" hidden></span></button>
+      </div>
+      <div class="panel-body" data-body="checks" id="checksBody"></div>
+      <div class="panel-body" data-body="tests" id="testsBody" hidden></div>
+      <div class="panel-body" data-body="console" hidden><ol id="consoleList"></ol></div>
+    </section>
+  </section>
+
+  <section class="device" aria-label="Ton application, sur un téléphone">
+    <div class="phone">
+      <div class="notch"><span id="clock"></span><span>📶 🔋</span></div>
+      <iframe id="preview" title="Ton application" allow="camera; geolocation; accelerometer"></iframe>
+    </div>
+    <div class="sim" aria-label="Simulateur de capteurs">
+      <button class="btn small" id="simShake" type="button" title="Simule une secousse de l'accéléromètre">📳 Secouer</button>
+      <label title="La position que l'app reçoit (expo-location)">📍 <input id="simLat" type="number" step="0.0001"> <input id="simLon" type="number" step="0.0001"></label>
+      <button class="link" id="simWipe" type="button" title="Efface ce que l'app a enregistré (AsyncStorage) et les permissions">🗑 Effacer les données de l'app</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="phoneModal" hidden role="dialog" aria-modal="true" aria-labelledby="phoneTitle">
+  <div class="card">
+    <button class="close" id="phoneClose" type="button" aria-label="Fermer">✕</button>
+    <h2 id="phoneTitle">📲 Ton app sur ton téléphone</h2>
+    <ol>
+      <li>Sur ton téléphone, installe l'application <b>Expo Go</b> (App Store ou Play Store).</li>
+      <li>Sur cet ordinateur, ouvre Snack : <a class="btn small" href="https://snack.expo.dev/?platform=mydevice&amp;name=Mes%20Habitudes&amp;dependencies=%40react-native-async-storage%2Fasync-storage%2Cexpo-camera%2Cexpo-sensors%2Cexpo-location&amp;sdkVersion=58.0.0" target="_blank" rel="noopener">Snack SDK 58</a> <a class="btn small" href="https://snack.expo.dev/?platform=mydevice&amp;name=Mes%20Habitudes&amp;dependencies=%40react-native-async-storage%2Fasync-storage%2Cexpo-camera%2Cexpo-sensors%2Cexpo-location&amp;sdkVersion=56.0.0" target="_blank" rel="noopener">Snack SDK 56</a>. Commence par le SDK 58. Si Expo Go dit « incompatible », ferme-le et prends l'autre lien. Les deux liens ajoutent déjà les modules de l'app.</li>
+      <li>Clique ici : <button class="btn small" id="btnCopy" type="button">📋 Copier mon App.js</button>, puis, dans Snack, remplace tout le contenu de <code>App.js</code> par ton code (Ctrl+A, puis Ctrl+V).</li>
+      <li>Si Snack signale encore des modules manquants (<code>expo-camera</code>, <code>expo-sensors</code>…), clique sur <b>Add dependency</b>.</li>
+      <li>Clique sur <b>My Device</b>, puis scanne le QR code : avec Expo Go sur Android, avec l'appareil photo sur iPhone.</li>
+    </ol>
+    <p class="note">Ton app tourne alors pour de vrai : la vraie caméra, le vrai accéléromètre (secoue ton téléphone !) et le vrai GPS. Pas de téléphone ? Snack montre aussi l'app dans le navigateur (onglet <b>Web</b>).</p>
+    <p class="note">Pour l'emporter chez toi : <b>⬇ Emporter</b>, en haut à droite.</p>
+  </div>
+</div>
+
+<div class="modal" id="zipModal" hidden role="dialog" aria-modal="true" aria-labelledby="zipTitle">
+  <div class="card">
+    <button class="close" id="zipClose" type="button" aria-label="Fermer">✕</button>
+    <h2 id="zipTitle">⬇ Emporter ton travail chez toi</h2>
+    <div class="choice" id="zipEditorRow">
+      <button class="btn run" id="btnZipEditor" type="button">💻 L'éditeur complet</button>
+      <p>Tout ce que tu vois ici, avec <b>ton code</b> et le téléphone : tu continues chez toi, <b>sans internet et sans rien installer</b>. Dézippe le dossier, puis double-clique sur <code>OUVRE-MOI.html</code>.</p>
+    </div>
+    <div class="choice">
+      <button class="btn" id="btnZipExpo" type="button">📦 Le projet Expo seul</button>
+      <p>Ton app, comme un vrai projet de développeur : à lancer avec Expo Snack ou Node.js. Le fichier <code>LISEZMOI.txt</code> explique comment.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/steps.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/erreurs.js"></script>
+<script src="lib/babel.min.js"></script>
+<script src="lib/rn.js"></script>
+<script src="lib/monaco/vs/loader.js"></script>
+<script src="js/projet-depart.js"></script>
+<script src="js/mon-projet.js"></script>
+<script src="js/ide.js"></script>
+</body>
+</html>
